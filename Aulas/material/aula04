@@ -1,0 +1,1856 @@
+# React Native - Aula 04: React Navigation
+
+## 📁 Organização de Diretórios e Estrutura de Projeto
+
+### 🏗️ **Estrutura básica para projetos React Native com JSX:**
+
+Antes de implementar a navegação, é fundamental organizar bem a estrutura do projeto para facilitar manutenção, escalabilidade e trabalho em equipe.
+
+#### **Estrutura Simples (Projetos Pequenos):**
+
+```
+MyApp/
+├── src/
+│   ├── components/          # Componentes reutilizáveis
+│   │   ├── Button/
+│   │   │   ├── index.js
+│   │   │   └── styles.js
+│   │   ├── Header/
+│   │   │   ├── index.js
+│   │   │   └── styles.js
+│   │   ├── Loading/
+│   │   │   ├── index.js
+│   │   │   └── styles.js
+│   │   └── Card/
+│   │       ├── index.js
+│   │       └── styles.js
+│   ├── screens/             # Telas do aplicativo
+│   │   ├── HomeScreen.js
+│   │   ├── LoginScreen.js
+│   │   ├── ProfileScreen.js
+│   │   └── DetailsScreen.js
+│   ├── navigation/          # Configuração de navegação
+│   │   ├── AppNavigator.js
+│   │   ├── AuthNavigator.js
+│   │   └── TabNavigator.js
+│   ├── services/            # Chamadas de API
+│   │   ├── api.js           # Configuração base da API
+│   │   ├── authService.js   # Serviços de autenticação
+│   │   └── userService.js   # Serviços de usuário
+│   ├── utils/               # Funções utilitárias
+│   │   ├── helpers.js       # Funções auxiliares
+│   │   ├── constants.js     # Constantes globais
+│   │   ├── formatters.js    # Formatação de dados
+│   │   └── validators.js    # Validações
+│   ├── hooks/               # Custom hooks
+│   │   ├── useAuth.js
+│   │   ├── useApi.js
+│   │   └── useStorage.js
+│   ├── context/             # Context API
+│   │   ├── AuthContext.js
+│   │   └── ThemeContext.js
+│   └── assets/              # Imagens, fontes, etc.
+│       ├── images/
+│       │   ├── logo.png
+│       │   └── background.jpg
+│       ├── fonts/
+│       └── icons/
+├── App.js                   # Componente principal
+├── package.json
+└── index.js
+```
+
+#### **Estrutura Modular (Projetos Grandes - Domain-Driven Design):**
+
+```
+MyApp/
+├── src/
+│   ├── shared/              # Código compartilhado entre domínios
+│   │   ├── components/      # Componentes globais reutilizáveis
+│   │   │   ├── UI/          # Componentes de interface
+│   │   │   │   ├── Button/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   ├── styles.js
+│   │   │   │   │   └── Button.test.js
+│   │   │   │   ├── Input/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   ├── styles.js
+│   │   │   │   │   └── Input.test.js
+│   │   │   │   ├── Modal/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   ├── Loading/
+│   │   │   │   └── Alert/
+│   │   │   ├── Layout/      # Componentes de layout
+│   │   │   │   ├── Header/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   ├── Footer/
+│   │   │   │   ├── Container/
+│   │   │   │   └── SafeArea/
+│   │   │   └── Form/        # Componentes de formulário
+│   │   │       ├── FormInput/
+│   │   │       ├── FormButton/
+│   │   │       └── FormValidation/
+│   │   ├── services/        # Serviços globais
+│   │   │   ├── api/         # Configuração base da API
+│   │   │   │   ├── client.js
+│   │   │   │   ├── interceptors.js
+│   │   │   │   └── endpoints.js
+│   │   │   ├── storage/     # AsyncStorage, SecureStore
+│   │   │   │   ├── asyncStorage.js
+│   │   │   │   └── secureStorage.js
+│   │   │   ├── analytics/   # Tracking de eventos
+│   │   │   │   └── analytics.js
+│   │   │   ├── notifications/
+│   │   │   │   └── pushNotifications.js
+│   │   │   └── location/
+│   │   │       └── locationService.js
+│   │   ├── hooks/           # Custom hooks compartilhados
+│   │   │   ├── useAuth.js
+│   │   │   ├── useApi.js
+│   │   │   ├── useStorage.js
+│   │   │   ├── usePermissions.js
+│   │   │   └── useDebounce.js
+│   │   ├── utils/           # Utilitários globais
+│   │   │   ├── formatters.js # Formatação de dados (data, moeda, etc.)
+│   │   │   ├── validators.js # Validações (email, CPF, etc.)
+│   │   │   ├── constants.js  # Constantes globais
+│   │   │   ├── helpers.js    # Funções auxiliares
+│   │   │   └── permissions.js # Gerenciamento de permissões
+│   │   ├── context/         # Context API globais
+│   │   │   ├── AuthContext.js
+│   │   │   ├── ThemeContext.js
+│   │   │   └── AppStateContext.js
+│   │   └── assets/          # Assets globais
+│   │       ├── images/
+│   │       │   ├── logos/
+│   │       │   ├── backgrounds/
+│   │       │   └── placeholders/
+│   │       ├── fonts/
+│   │       │   ├── Roboto-Regular.ttf
+│   │       │   └── Roboto-Bold.ttf
+│   │       └── icons/
+│   │           ├── tab-icons/
+│   │           └── general-icons/
+│   │
+│   ├── domains/             # Domínios específicos do negócio
+│   │   ├── auth/            # Domínio de Autenticação
+│   │   │   ├── components/  # Componentes específicos do auth
+│   │   │   │   ├── LoginForm/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   ├── styles.js
+│   │   │   │   │   └── LoginForm.test.js
+│   │   │   │   ├── SignupForm/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   ├── SocialLogin/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   └── ForgotPassword/
+│   │   │   ├── screens/     # Telas do domínio auth
+│   │   │   │   ├── LoginScreen.jsx
+│   │   │   │   ├── SignupScreen.jsx
+│   │   │   │   ├── ForgotPasswordScreen.jsx
+│   │   │   │   └── ResetPasswordScreen.jsx
+│   │   │   ├── services/    # Serviços específicos do auth
+│   │   │   │   ├── authApi.js
+│   │   │   │   ├── authStorage.js
+│   │   │   │   └── socialAuth.js
+│   │   │   ├── hooks/       # Hooks específicos do auth
+│   │   │   │   ├── useLogin.js
+│   │   │   │   ├── useSignup.js
+│   │   │   │   ├── useLogout.js
+│   │   │   │   └── useForgotPassword.js
+│   │   │   ├── context/     # Context específico do auth
+│   │   │   │   └── AuthContext.js
+│   │   │   └── navigation/  # Navegação específica do auth
+│   │   │       └── AuthNavigator.jsx
+│   │   │
+│   │   ├── user/            # Domínio de Usuário
+│   │   │   ├── components/
+│   │   │   │   ├── UserProfile/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   ├── UserList/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   ├── UserCard/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   └── UserAvatar/
+│   │   │   ├── screens/
+│   │   │   │   ├── ProfileScreen.jsx
+│   │   │   │   ├── EditProfileScreen.jsx
+│   │   │   │   ├── UserListScreen.jsx
+│   │   │   │   └── UserDetailScreen.jsx
+│   │   │   ├── services/
+│   │   │   │   ├── userApi.js
+│   │   │   │   └── profileApi.js
+│   │   │   ├── hooks/
+│   │   │   │   ├── useProfile.js
+│   │   │   │   ├── useUsers.js
+│   │   │   │   └── useUpdateProfile.js
+│   │   │   └── context/
+│   │   │       └── UserContext.js
+│   │   │
+│   │   ├── products/        # Domínio de Produtos
+│   │   │   ├── components/
+│   │   │   │   ├── ProductCard/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   ├── ProductList/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   ├── ProductFilter/
+│   │   │   │   │   ├── index.jsx
+│   │   │   │   │   └── styles.js
+│   │   │   │   ├── ProductSearch/
+│   │   │   │   └── ProductCategories/
+│   │   │   ├── screens/
+│   │   │   │   ├── ProductsScreen.jsx
+│   │   │   │   ├── ProductDetailScreen.jsx
+│   │   │   │   ├── SearchProductsScreen.jsx
+│   │   │   │   └── CategoriesScreen.jsx
+│   │   │   ├── services/
+│   │   │   │   ├── productsApi.js
+│   │   │   │   └── categoriesApi.js
+│   │   │   ├── hooks/
+│   │   │   │   ├── useProducts.js
+│   │   │   │   ├── useProductDetail.js
+│   │   │   │   ├── useProductSearch.js
+│   │   │   │   └── useCategories.js
+│   │   │   └── context/
+│   │   │       └── ProductsContext.js
+│   │   │
+│   │   ├── orders/          # Domínio de Pedidos
+│   │   │   ├── components/
+│   │   │   │   ├── OrderCard/
+│   │   │   │   ├── OrderList/
+│   │   │   │   ├── OrderStatus/
+│   │   │   │   └── OrderSummary/
+│   │   │   ├── screens/
+│   │   │   │   ├── OrdersScreen.jsx
+│   │   │   │   ├── OrderDetailScreen.jsx
+│   │   │   │   ├── CreateOrderScreen.jsx
+│   │   │   │   └── OrderHistoryScreen.jsx
+│   │   │   ├── services/
+│   │   │   │   └── ordersApi.js
+│   │   │   ├── hooks/
+│   │   │   │   ├── useOrders.js
+│   │   │   │   ├── useOrderDetail.js
+│   │   │   │   └── useCreateOrder.js
+│   │   │   └── context/
+│   │   │       └── OrdersContext.js
+│   │   │
+│   │   └── cart/            # Domínio de Carrinho
+│   │       ├── components/
+│   │       │   ├── CartItem/
+│   │       │   ├── CartSummary/
+│   │       │   └── CartButton/
+│   │       ├── screens/
+│   │       │   ├── CartScreen.jsx
+│   │       │   └── CheckoutScreen.jsx
+│   │       ├── services/
+│   │       │   └── cartApi.js
+│   │       ├── hooks/
+│   │       │   ├── useCart.js
+│   │       │   └── useCheckout.js
+│   │       └── context/
+│   │           └── CartContext.js
+│   │
+│   ├── navigation/          # Navegação principal do app
+│   │   ├── AppNavigator.jsx     # Navegação principal
+│   │   ├── TabNavigator.jsx     # Navegação por abas
+│   │   ├── StackNavigator.jsx   # Navegação em pilha
+│   │   ├── DrawerNavigator.jsx  # Navegação lateral
+│   │   └── navigationTypes.js   # Constantes da navegação
+│   │
+│   ├── store/               # Estado global (Redux, Zustand, Context)
+│   │   ├── slices/          # Redux slices ou stores
+│   │   │   ├── authSlice.js
+│   │   │   ├── userSlice.js
+│   │   │   ├── productsSlice.js
+│   │   │   └── cartSlice.js
+│   │   ├── middleware/      # Middlewares personalizados
+│   │   │   └── apiMiddleware.js
+│   │   └── store.js         # Configuração da store
+│   │
+│   └── config/              # Configurações do app
+│       ├── env.js           # Variáveis de ambiente
+│       ├── colors.js        # Paleta de cores
+│       ├── fonts.js         # Configuração de fontes
+│       ├── dimensions.js    # Dimensões e breakpoints
+│       └── api.config.js    # Configurações da API
+│
+├── __tests__/               # Testes globais
+│   ├── components/
+│   ├── screens/
+│   └── services/
+├── android/                 # Código específico Android
+├── ios/                     # Código específico iOS
+├── App.jsx                  # Componente principal
+├── package.json
+├── index.js
+├── babel.config.js
+├── metro.config.js
+└── jest.config.js
+```
+
+### 💡 **Convenções de Nomenclatura:**
+
+#### **Para arquivos JSX:**
+- **Componentes:** `PascalCase` - `UserProfile.jsx`, `ProductCard.jsx`
+- **Telas:** `PascalCase + Screen` - `HomeScreen.jsx`, `LoginScreen.jsx`
+- **Hooks:** `camelCase + use` - `useAuth.js`, `useProducts.js`
+- **Serviços:** `camelCase + Service/Api` - `authService.js`, `productsApi.js`
+- **Utilitários:** `camelCase` - `helpers.js`, `validators.js`
+- **Estilos:** `styles.js` - sempre nomeado assim dentro da pasta do componente
+
+#### **Para pastas:**
+- **Sempre em `kebab-case`** ou `camelCase`
+- **Componentes:** Nome do componente - `UserProfile/`, `ProductCard/`
+- **Domínios:** Nome do domínio - `auth/`, `products/`, `orders/`
+
+### 🔧 **Exemplo de estrutura de componente:**
+
+```
+src/
+├── shared/
+│   └── components/
+│       └── UI/
+│           └── Button/
+│               ├── index.jsx          # Componente principal
+│               ├── styles.js          # Estilos do componente
+│               ├── Button.test.js     # Testes unitários
+│               └── README.md          # Documentação do componente
+```
+
+### 📋 **Vantagens desta organização:**
+
+✅ **Escalabilidade** - Fácil adicionar novos domínios e funcionalidades
+✅ **Manutenibilidade** - Código organizado por responsabilidade
+✅ **Reutilização** - Componentes compartilhados entre domínios
+✅ **Testabilidade** - Estrutura clara para testes
+✅ **Colaboração** - Times podem trabalhar em domínios específicos
+✅ **Performance** - Lazy loading por domínio
+
+### 📋 **Boas Práticas de Organização:**
+
+#### **1. Separação por Domínio (Domain-Driven Design):**
+```jsx
+// ✅ BOM - Organizado por domínio
+src/domains/auth/screens/LoginScreen.jsx
+src/domains/auth/services/authApi.js
+src/domains/auth/components/LoginForm.jsx
+
+// ❌ RUIM - Organizado apenas por tipo
+src/screens/LoginScreen.jsx
+src/services/authApi.js
+src/components/LoginForm.jsx
+```
+
+#### **2. Componentes com Estrutura Consistente:**
+```jsx
+// Estrutura padrão para cada componente
+Button/
+├── index.jsx          // Export principal
+├── Button.jsx         // Implementação do componente
+├── Button.styles.js   // Estilos (styled-components ou StyleSheet)
+├── Button.types.js    // Types JavaScript
+└── Button.test.jsx    // Testes unitários
+```
+
+#### **3. Nomenclatura Clara e Consistente:**
+```jsx
+// ✅ BOM - Nomes descritivos
+useUserProfile.js      // Hook para perfil do usuário
+userApi.js            // API de usuários
+LoginScreen.jsx       // Tela de login
+UserCard.jsx          // Card de usuário
+
+// ❌ RUIM - Nomes genéricos
+hook.js
+api.js
+Screen.jsx
+Card.jsx
+```
+
+#### **4. Separação de Responsabilidades:**
+```jsx
+// services/ - Apenas lógica de API e comunicação externa
+// hooks/ - Lógica de estado e side effects
+// components/ - Apenas apresentação e UI
+// utils/ - Funções puras e helpers
+// types/ - Definições de tipos JavaScript
+```
+
+#### **5. Gerenciamento de Assets:**
+```
+assets/
+├── images/
+│   ├── common/          # Imagens comuns (logo, placeholders)
+│   ├── auth/           # Imagens específicas do auth
+│   └── products/       # Imagens específicas de produtos
+├── fonts/
+│   ├── Roboto-Regular.ttf
+│   └── Roboto-Bold.ttf
+└── icons/
+    ├── tab-icons/      # Ícones das abas
+    ├── action-icons/   # Ícones de ações
+    └── status-icons/   # Ícones de status
+```
+
+### 🔧 **Exemplo de Configuração de API Modular:**
+
+```jsx
+// src/shared/services/api/client.js
+import axios from 'axios';
+import { getToken } from '../storage/authStorage';
+
+// Cliente base da API
+export const apiClient = axios.create({
+  baseURL: 'https://api.meuapp.com/v1',
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Interceptor para adicionar token automaticamente
+apiClient.interceptors.request.use(async (config) => {
+  const token = await getToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// src/domains/user/services/userApi.js
+import { apiClient } from '../../../shared/services/api/client';
+import { User, UpdateUserRequest } from '../types/user.types';
+
+export const userApi = {
+  // Buscar perfil do usuário
+  getProfile: (): Promise<User> => 
+    apiClient.get('/user/profile').then(response => response.data),
+  
+  // Atualizar perfil
+  updateProfile: (data: UpdateUserRequest): Promise<User> =>
+    apiClient.put('/user/profile', data).then(response => response.data),
+  
+  // Listar usuários
+  getUsers: (page = 1, limit = 20): Promise<User[]> =>
+    apiClient.get(`/users?page=${page}&limit=${limit}`).then(response => response.data),
+};
+```
+
+### 🎯 **Vantagens da Estrutura Modular:**
+
+1. **Escalabilidade** - Fácil adição de novos domínios
+2. **Manutenibilidade** - Código organizado por contexto de negócio  
+3. **Reusabilidade** - Componentes e hooks compartilhados
+4. **Testabilidade** - Isolamento de responsabilidades
+5. **Trabalho em Equipe** - Cada dev pode focar em um domínio
+6. **Performance** - Lazy loading por domínio
+7. **Flexibilidade** - Fácil refatoração e mudanças
+
+---
+
+## 🧭 O que é React Navigation?
+
+O **React Navigation** é a biblioteca mais popular para navegação em aplicações React Native. Permite navegar entre diferentes telas de forma fluida e nativa, similar aos padrões de navegação de iOS e Android.
+
+### Principais características:
+- **Navegação nativa**: Comportamento similar aos apps nativos
+- **Múltiplos tipos**: Stack, Tab, Drawer navigation
+- **Configurável**: Altamente customizável
+- **JavaScript**: Suporte completo ao JavaScript
+- **Compatível**: Funciona com Expo e React Native CLI
+
+### 🔧 **Instalação:**
+
+```bash
+# Instalar dependências principais
+npm install @react-navigation/native
+
+# Para Expo
+npx expo install react-native-screens react-native-safe-area-context
+
+# Para React Native CLI (iOS)
+cd ios && pod install
+
+# Instalar Stack Navigator
+npm install @react-navigation/stack
+npm install react-native-gesture-handler
+```
+
+---
+
+## 📚 1. Stack Navigator
+
+### 🎯 **Para que serve:**
+O Stack Navigator gerencia uma pilha de telas onde você pode navegar empilhando (push) e desempilhando (pop) telas, similar à navegação web ou apps nativos.
+
+### 🔧 **Propriedades principais do Stack Navigator:**
+
+#### `initialRouteName`
+- Define qual tela será exibida primeiro
+- **Tipo:** string
+- **Exemplo:** `initialRouteName="Home"`
+
+#### `screenOptions`
+- Configurações globais para todas as telas
+- **Tipo:** objeto ou função
+- **Propriedades:** headerStyle, headerTintColor, headerTitle, etc.
+
+#### `headerMode`
+- Como o header é exibido
+- **Valores:** `'float'`, `'screen'`, `'none'`
+
+### 💡 **Exemplo básico de configuração:**
+
+#### Exemplo 1 - Configuração Básica do Navigation:
+
+```jsx
+// App.js
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import HomeScreen from './screens/HomeScreen';
+import DetailsScreen from './screens/DetailsScreen';
+
+// Criar o Stack Navigator
+const Stack = createStackNavigator();
+
+export default function App() {
+  return (
+    // Container principal que gerencia o estado de navegação
+    <NavigationContainer>
+      {/* Stack Navigator que gerencia a pilha de telas */}
+      <Stack.Navigator
+        initialRouteName="Home" // Tela inicial do app
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: '#3498db', // Cor de fundo do header
+          },
+          headerTintColor: '#fff', // Cor do texto e ícones do header
+          headerTitleStyle: {
+            fontWeight: 'bold', // Estilo do título do header
+            fontSize: 18, // Tamanho da fonte do título
+          },
+          headerTitleAlign: 'center', // Alinhamento do título (center, left)
+        }}
+      >
+        {/* Definição das telas disponíveis */}
+        <Stack.Screen 
+          name="Home" // Nome da rota (usado para navegação)
+          component={HomeScreen} // Componente que será renderizado
+          options={{
+            title: 'Tela Inicial', // Título mostrado no header
+            headerStyle: {
+              backgroundColor: '#2ecc71', // Cor de fundo específica desta tela
+            },
+          }}
+        />
+        <Stack.Screen 
+          name="Details" // Nome da rota
+          component={DetailsScreen} // Componente da tela
+          options={{
+            title: 'Detalhes', // Título do header
+            headerBackTitle: 'Voltar', // Texto do botão voltar (iOS)
+          }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+```
+
+#### Exemplo 2 - Tela Home com Navegação:
+
+```jsx
+// screens/HomeScreen.js
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+export default function HomeScreen({ navigation }) {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Bem-vindo à Tela Home!</Text>
+      
+      <Text style={styles.description}>
+        Esta é a tela inicial do aplicativo.
+      </Text>
+      
+      {/* Botão para navegar para a tela de detalhes */}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.navigate('Details')} // Navega para a tela Details
+      >
+        <Text style={styles.buttonText}>Ir para Detalhes</Text>
+      </TouchableOpacity>
+      
+      {/* Botão para demonstrar push (empilhar nova tela) */}
+      <TouchableOpacity
+        style={[styles.button, styles.pushButton]}
+        onPress={() => navigation.push('Details')} // Empilha nova instância da tela Details
+      >
+        <Text style={styles.buttonText}>Push Details</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    backgroundColor: '#f8f9fa', // Cor de fundo cinza claro
+    padding: 20, // Espaçamento interno
+  },
+  title: {
+    fontSize: 24, // Tamanho da fonte grande
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    marginBottom: 20, // Margem inferior
+    textAlign: 'center', // Alinhamento centralizado
+  },
+  description: {
+    fontSize: 16, // Tamanho da fonte normal
+    color: '#7f8c8d', // Cor do texto cinza claro
+    textAlign: 'center', // Alinhamento centralizado
+    marginBottom: 40, // Margem inferior
+    lineHeight: 24, // Altura da linha
+  },
+  button: {
+    backgroundColor: '#3498db', // Cor de fundo azul
+    paddingHorizontal: 30, // Espaçamento interno horizontal
+    paddingVertical: 15, // Espaçamento interno vertical
+    borderRadius: 8, // Cantos arredondados
+    marginBottom: 15, // Margem inferior
+    minWidth: 200, // Largura mínima
+    alignItems: 'center', // Centraliza texto horizontalmente
+  },
+  pushButton: {
+    backgroundColor: '#e74c3c', // Cor de fundo vermelha para diferenciar
+  },
+  buttonText: {
+    color: '#fff', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+#### Exemplo 3 - Tela Details com Navegação de Retorno:
+
+```jsx
+// screens/DetailsScreen.js
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+export default function DetailsScreen({ navigation }) {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Tela de Detalhes</Text>
+      
+      <Text style={styles.description}>
+        Você está agora na tela de detalhes. Aqui você pode exibir 
+        informações específicas sobre um item.
+      </Text>
+      
+      {/* Botão para voltar à tela anterior */}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.goBack()} // Volta para a tela anterior
+      >
+        <Text style={styles.buttonText}>Voltar</Text>
+      </TouchableOpacity>
+      
+      {/* Botão para ir direto para Home */}
+      <TouchableOpacity
+        style={[styles.button, styles.homeButton]}
+        onPress={() => navigation.navigate('Home')} // Vai para Home
+      >
+        <Text style={styles.buttonText}>Ir para Home</Text>
+      </TouchableOpacity>
+      
+      {/* Botão para voltar ao início da pilha */}
+      <TouchableOpacity
+        style={[styles.button, styles.popToTopButton]}
+        onPress={() => navigation.popToTop()} // Remove todas as telas da pilha até a primeira
+      >
+        <Text style={styles.buttonText}>Voltar ao Início</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+    padding: 20, // Espaçamento interno
+  },
+  title: {
+    fontSize: 24, // Tamanho da fonte grande
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    marginBottom: 20, // Margem inferior
+    textAlign: 'center', // Alinhamento centralizado
+  },
+  description: {
+    fontSize: 16, // Tamanho da fonte normal
+    color: '#7f8c8d', // Cor do texto cinza claro
+    textAlign: 'center', // Alinhamento centralizado
+    marginBottom: 40, // Margem inferior
+    lineHeight: 24, // Altura da linha
+  },
+  button: {
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+    paddingHorizontal: 30, // Espaçamento interno horizontal
+    paddingVertical: 15, // Espaçamento interno vertical
+    borderRadius: 8, // Cantos arredondados
+    marginBottom: 15, // Margem inferior
+    minWidth: 200, // Largura mínima
+    alignItems: 'center', // Centraliza texto horizontalmente
+  },
+  homeButton: {
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+  },
+  popToTopButton: {
+    backgroundColor: '#9b59b6', // Cor de fundo roxa
+  },
+  buttonText: {
+    color: '#fff', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+---
+
+## 🚀 2. Métodos de Navegação
+
+### 🔧 **Métodos disponíveis no objeto navigation:**
+
+#### `navigate(name, params?)`
+- Navega para uma tela específica
+- **Uso:** Para ir a uma tela que pode já estar na pilha
+
+#### `push(name, params?)`
+- Empilha uma nova instância da tela
+- **Uso:** Quando você quer sempre adicionar uma nova tela
+
+#### `goBack()`
+- Volta para a tela anterior
+- **Uso:** Botão voltar customizado
+
+#### `popToTop()`
+- Remove todas as telas da pilha exceto a primeira
+- **Uso:** Voltar ao início do fluxo
+
+#### `replace(name, params?)`
+- Substitui a tela atual por uma nova
+- **Uso:** Login → Home (sem permitir voltar)
+
+### 💡 **Exemplo de todos os métodos:**
+
+```jsx
+// screens/NavigationMethodsScreen.js
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+
+export default function NavigationMethodsScreen({ navigation }) {
+  
+  // Função para mostrar informações sobre a pilha de navegação
+  const showStackInfo = () => {
+    Alert.alert(
+      'Info da Navegação',
+      `Tela atual: ${navigation.getState().routes[navigation.getState().index].name}\n` +
+      `Total de telas na pilha: ${navigation.getState().routes.length}`
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Métodos de Navegação</Text>
+      
+      {/* Navigate - vai para uma tela (reutiliza se existir) */}
+      <TouchableOpacity
+        style={[styles.button, styles.navigateButton]}
+        onPress={() => navigation.navigate('Details')}
+      >
+        <Text style={styles.buttonText}>Navigate to Details</Text>
+        <Text style={styles.buttonDescription}>Vai para Details (reutiliza se existir)</Text>
+      </TouchableOpacity>
+      
+      {/* Push - sempre cria nova instância */}
+      <TouchableOpacity
+        style={[styles.button, styles.pushButton]}
+        onPress={() => navigation.push('Details')}
+      >
+        <Text style={styles.buttonText}>Push Details</Text>
+        <Text style={styles.buttonDescription}>Sempre cria nova instância</Text>
+      </TouchableOpacity>
+      
+      {/* Replace - substitui tela atual */}
+      <TouchableOpacity
+        style={[styles.button, styles.replaceButton]}
+        onPress={() => navigation.replace('Home')}
+      >
+        <Text style={styles.buttonText}>Replace with Home</Text>
+        <Text style={styles.buttonDescription}>Substitui esta tela por Home</Text>
+      </TouchableOpacity>
+      
+      {/* GoBack - volta uma tela */}
+      <TouchableOpacity
+        style={[styles.button, styles.goBackButton]}
+        onPress={() => navigation.goBack()}
+      >
+        <Text style={styles.buttonText}>Go Back</Text>
+        <Text style={styles.buttonDescription}>Volta para tela anterior</Text>
+      </TouchableOpacity>
+      
+      {/* PopToTop - vai para primeira tela */}
+      <TouchableOpacity
+        style={[styles.button, styles.popToTopButton]}
+        onPress={() => navigation.popToTop()}
+      >
+        <Text style={styles.buttonText}>Pop to Top</Text>
+        <Text style={styles.buttonDescription}>Vai para primeira tela</Text>
+      </TouchableOpacity>
+      
+      {/* Botão para mostrar info da pilha */}
+      <TouchableOpacity
+        style={[styles.button, styles.infoButton]}
+        onPress={showStackInfo}
+      >
+        <Text style={styles.buttonText}>Mostrar Info da Pilha</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    backgroundColor: '#f8f9fa', // Cor de fundo cinza claro
+    padding: 20, // Espaçamento interno
+  },
+  title: {
+    fontSize: 24, // Tamanho da fonte grande
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    marginBottom: 30, // Margem inferior
+    textAlign: 'center', // Alinhamento centralizado
+  },
+  button: {
+    paddingHorizontal: 20, // Espaçamento interno horizontal
+    paddingVertical: 12, // Espaçamento interno vertical
+    borderRadius: 8, // Cantos arredondados
+    marginBottom: 15, // Margem inferior
+    minWidth: 250, // Largura mínima
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  navigateButton: {
+    backgroundColor: '#3498db', // Cor azul para navigate
+  },
+  pushButton: {
+    backgroundColor: '#e74c3c', // Cor vermelha para push
+  },
+  replaceButton: {
+    backgroundColor: '#f39c12', // Cor laranja para replace
+  },
+  goBackButton: {
+    backgroundColor: '#2ecc71', // Cor verde para goBack
+  },
+  popToTopButton: {
+    backgroundColor: '#9b59b6', // Cor roxa para popToTop
+  },
+  infoButton: {
+    backgroundColor: '#34495e', // Cor cinza escuro para info
+  },
+  buttonText: {
+    color: '#fff', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+    marginBottom: 4, // Margem inferior pequena
+  },
+  buttonDescription: {
+    color: '#fff', // Cor do texto branca
+    fontSize: 12, // Tamanho da fonte pequeno
+    textAlign: 'center', // Alinhamento centralizado
+    opacity: 0.8, // Transparência leve
+  },
+});
+```
+
+---
+
+## 📦 3. Passando Parâmetros
+
+### 🎯 **Para que serve:**
+Permite enviar dados entre telas, como IDs, objetos, configurações, etc.
+
+### 🔧 **Como passar parâmetros:**
+
+#### `navigation.navigate('TelaNome', { param1: 'valor', param2: 123 })`
+#### `navigation.push('TelaNome', { dados: objeto })`
+
+### 🔧 **Como receber parâmetros:**
+
+#### `route.params.nomeDoParametro`
+#### `navigation.getParam('nomeDoParametro', valorPadrao)` (versão antiga)
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Enviando Parâmetros Simples:
+
+```jsx
+// screens/UserListScreen.js
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
+
+export default function UserListScreen({ navigation }) {
+  
+  // Lista de usuários fictícios
+  const users = [
+    { id: 1, name: 'João Silva', email: 'joao@email.com', age: 28 },
+    { id: 2, name: 'Maria Santos', email: 'maria@email.com', age: 32 },
+    { id: 3, name: 'Pedro Costa', email: 'pedro@email.com', age: 25 },
+    { id: 4, name: 'Ana Oliveira', email: 'ana@email.com', age: 29 },
+  ];
+
+  // Função para navegar com parâmetros do usuário
+  const handleUserPress = (user) => {
+    navigation.navigate('UserProfile', {
+      userId: user.id, // ID do usuário
+      userName: user.name, // Nome do usuário
+      userEmail: user.email, // Email do usuário
+      userAge: user.age, // Idade do usuário
+      timestamp: new Date().getTime(), // Timestamp atual
+    });
+  };
+
+  // Renderizar item da lista
+  const renderUserItem = ({ item }) => (
+    <TouchableOpacity
+      style={styles.userItem}
+      onPress={() => handleUserPress(item)} // Passa dados do usuário
+    >
+      <Text style={styles.userName}>{item.name}</Text>
+      <Text style={styles.userEmail}>{item.email}</Text>
+      <Text style={styles.userAge}>Idade: {item.age} anos</Text>
+    </TouchableOpacity>
+  );
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Lista de Usuários</Text>
+      
+      <Text style={styles.subtitle}>
+        Toque em um usuário para ver o perfil
+      </Text>
+      
+      {/* Lista de usuários */}
+      <FlatList
+        data={users} // Dados da lista
+        keyExtractor={(item) => item.id.toString()} // Chave única para cada item
+        renderItem={renderUserItem} // Função para renderizar cada item
+        style={styles.list} // Estilo da lista
+        showsVerticalScrollIndicator={false} // Esconde indicador de scroll
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    backgroundColor: '#f8f9fa', // Cor de fundo cinza claro
+    padding: 20, // Espaçamento interno
+  },
+  title: {
+    fontSize: 24, // Tamanho da fonte grande
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    marginBottom: 10, // Margem inferior
+    textAlign: 'center', // Alinhamento centralizado
+  },
+  subtitle: {
+    fontSize: 16, // Tamanho da fonte normal
+    color: '#7f8c8d', // Cor do texto cinza claro
+    textAlign: 'center', // Alinhamento centralizado
+    marginBottom: 20, // Margem inferior
+  },
+  list: {
+    flex: 1, // Ocupa espaço disponível
+  },
+  userItem: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 15, // Espaçamento interno
+    borderRadius: 10, // Cantos arredondados
+    marginBottom: 10, // Margem inferior
+    borderLeftWidth: 4, // Borda esquerda
+    borderLeftColor: '#3498db', // Cor da borda esquerda azul
+    shadowColor: '#000', // Cor da sombra
+    shadowOffset: { width: 0, height: 2 }, // Deslocamento da sombra
+    shadowOpacity: 0.1, // Opacidade da sombra
+    shadowRadius: 4, // Raio da sombra
+    elevation: 3, // Elevação para Android
+  },
+  userName: {
+    fontSize: 18, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    marginBottom: 5, // Margem inferior
+  },
+  userEmail: {
+    fontSize: 14, // Tamanho da fonte pequeno
+    color: '#3498db', // Cor do texto azul
+    marginBottom: 5, // Margem inferior
+  },
+  userAge: {
+    fontSize: 14, // Tamanho da fonte pequeno
+    color: '#7f8c8d', // Cor do texto cinza claro
+  },
+});
+```
+
+#### Exemplo 2 - Recebendo e Usando Parâmetros:
+
+```jsx
+// screens/UserProfileScreen.js
+import React, { useEffect } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+
+export default function UserProfileScreen({ route, navigation }) {
+  
+  // Extrair parâmetros da rota
+  const { 
+    userId, 
+    userName, 
+    userEmail, 
+    userAge, 
+    timestamp 
+  } = route.params; // Desestruturação dos parâmetros recebidos
+
+  // Função para atualizar título do header com nome do usuário
+  useEffect(() => {
+    navigation.setOptions({
+      title: `Perfil - ${userName}`, // Define título dinâmico
+      headerRight: () => (
+        <TouchableOpacity
+          onPress={handleEditProfile}
+          style={styles.headerButton}
+        >
+          <Text style={styles.headerButtonText}>Editar</Text>
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation, userName]);
+
+  // Função para editar perfil (passa parâmetros para tela de edição)
+  const handleEditProfile = () => {
+    navigation.navigate('EditProfile', {
+      userId: userId, // ID do usuário
+      currentName: userName, // Nome atual
+      currentEmail: userEmail, // Email atual
+      currentAge: userAge, // Idade atual
+    });
+  };
+
+  // Função para voltar com dados atualizados
+  const handleGoBackWithData = () => {
+    navigation.navigate('UserList', {
+      updatedUser: { // Dados atualizados do usuário
+        id: userId,
+        name: userName,
+        email: userEmail,
+        age: userAge,
+        lastViewed: new Date().toISOString(),
+      }
+    });
+  };
+
+  // Função para mostrar informações dos parâmetros
+  const showParameterInfo = () => {
+    const paramInfo = `
+      ID: ${userId}
+      Nome: ${userName}
+      Email: ${userEmail}
+      Idade: ${userAge}
+      Timestamp: ${new Date(timestamp).toLocaleString()}
+    `;
+    
+    Alert.alert('Parâmetros Recebidos', paramInfo);
+  };
+
+  return (
+    <View style={styles.container}>
+      {/* Informações do usuário */}
+      <View style={styles.profileCard}>
+        <Text style={styles.profileTitle}>Perfil do Usuário</Text>
+        
+        <View style={styles.infoRow}>
+          <Text style={styles.label}>ID:</Text>
+          <Text style={styles.value}>{userId}</Text>
+        </View>
+        
+        <View style={styles.infoRow}>
+          <Text style={styles.label}>Nome:</Text>
+          <Text style={styles.value}>{userName}</Text>
+        </View>
+        
+        <View style={styles.infoRow}>
+          <Text style={styles.label}>Email:</Text>
+          <Text style={styles.value}>{userEmail}</Text>
+        </View>
+        
+        <View style={styles.infoRow}>
+          <Text style={styles.label}>Idade:</Text>
+          <Text style={styles.value}>{userAge} anos</Text>
+        </View>
+        
+        <View style={styles.infoRow}>
+          <Text style={styles.label}>Visualizado em:</Text>
+          <Text style={styles.value}>{new Date(timestamp).toLocaleString()}</Text>
+        </View>
+      </View>
+
+      {/* Botões de ação */}
+      <TouchableOpacity
+        style={[styles.button, styles.editButton]}
+        onPress={handleEditProfile}
+      >
+        <Text style={styles.buttonText}>Editar Perfil</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={[styles.button, styles.paramButton]}
+        onPress={showParameterInfo}
+      >
+        <Text style={styles.buttonText}>Ver Parâmetros</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={[styles.button, styles.backButton]}
+        onPress={handleGoBackWithData}
+      >
+        <Text style={styles.buttonText}>Voltar com Dados</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    backgroundColor: '#f8f9fa', // Cor de fundo cinza claro
+    padding: 20, // Espaçamento interno
+  },
+  profileCard: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    borderRadius: 15, // Cantos arredondados
+    padding: 20, // Espaçamento interno
+    marginBottom: 30, // Margem inferior
+    shadowColor: '#000', // Cor da sombra
+    shadowOffset: { width: 0, height: 4 }, // Deslocamento da sombra
+    shadowOpacity: 0.1, // Opacidade da sombra
+    shadowRadius: 6, // Raio da sombra
+    elevation: 5, // Elevação para Android
+  },
+  profileTitle: {
+    fontSize: 22, // Tamanho da fonte grande
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    textAlign: 'center', // Alinhamento centralizado
+    marginBottom: 20, // Margem inferior
+  },
+  infoRow: {
+    flexDirection: 'row', // Organiza em linha
+    justifyContent: 'space-between', // Espaça elementos
+    paddingVertical: 8, // Espaçamento vertical
+    borderBottomWidth: 1, // Borda inferior
+    borderBottomColor: '#ecf0f1', // Cor da borda cinza claro
+  },
+  label: {
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: '600', // Peso da fonte semi-negrito
+    color: '#34495e', // Cor do texto cinza
+    flex: 1, // Ocupa espaço disponível
+  },
+  value: {
+    fontSize: 16, // Tamanho da fonte
+    color: '#2c3e50', // Cor do texto cinza escuro
+    flex: 2, // Ocupa dobro do espaço
+    textAlign: 'right', // Alinhamento à direita
+  },
+  button: {
+    paddingVertical: 15, // Espaçamento interno vertical
+    paddingHorizontal: 30, // Espaçamento interno horizontal
+    borderRadius: 10, // Cantos arredondados
+    marginBottom: 15, // Margem inferior
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  editButton: {
+    backgroundColor: '#3498db', // Cor de fundo azul
+  },
+  paramButton: {
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+  },
+  backButton: {
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+  },
+  buttonText: {
+    color: '#fff', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+  headerButton: {
+    marginRight: 15, // Margem direita
+  },
+  headerButtonText: {
+    color: '#fff', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+#### Exemplo 3 - Parâmetros Complexos e Callbacks:
+
+```jsx
+// screens/EditProfileScreen.js
+import React, { useState } from 'react';
+import { 
+  View, 
+  Text, 
+  TextInput, 
+  TouchableOpacity, 
+  StyleSheet, 
+  Alert,
+  KeyboardAvoidingView,
+  Platform 
+} from 'react-native';
+
+export default function EditProfileScreen({ route, navigation }) {
+  
+  // Receber parâmetros da tela anterior
+  const { 
+    userId, 
+    currentName, 
+    currentEmail, 
+    currentAge 
+  } = route.params;
+
+  // Estados para os campos editáveis
+  const [name, setName] = useState(currentName); // Estado do nome
+  const [email, setEmail] = useState(currentEmail); // Estado do email
+  const [age, setAge] = useState(currentAge.toString()); // Estado da idade (como string)
+
+  // Função para salvar as alterações
+  const handleSave = () => {
+    // Validação simples
+    if (!name.trim()) {
+      Alert.alert('Erro', 'Nome é obrigatório');
+      return;
+    }
+    
+    if (!email.trim() || !email.includes('@')) {
+      Alert.alert('Erro', 'Email inválido');
+      return;
+    }
+    
+    if (!age.trim() || isNaN(parseInt(age))) {
+      Alert.alert('Erro', 'Idade deve ser um número');
+      return;
+    }
+
+    // Dados atualizados do usuário
+    const updatedUser = {
+      id: userId,
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+      age: parseInt(age),
+      updatedAt: new Date().toISOString(),
+    };
+
+    // Navegar de volta passando os dados atualizados
+    navigation.navigate('UserProfile', {
+      userId: updatedUser.id,
+      userName: updatedUser.name,
+      userEmail: updatedUser.email,
+      userAge: updatedUser.age,
+      timestamp: new Date().getTime(),
+      isUpdated: true, // Flag indicando que foi atualizado
+      updatedData: updatedUser, // Dados completos atualizados
+    });
+    
+    Alert.alert('Sucesso', 'Perfil atualizado com sucesso!');
+  };
+
+  // Função para cancelar edição
+  const handleCancel = () => {
+    Alert.alert(
+      'Cancelar Edição',
+      'Tem certeza que deseja cancelar? As alterações serão perdidas.',
+      [
+        { text: 'Continuar Editando', style: 'cancel' },
+        { text: 'Cancelar', style: 'destructive', onPress: () => navigation.goBack() }
+      ]
+    );
+  };
+
+  return (
+    <KeyboardAvoidingView 
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'} // Ajusta layout para teclado
+    >
+      <View style={styles.content}>
+        <Text style={styles.title}>Editar Perfil</Text>
+        
+        <Text style={styles.subtitle}>
+          Usuário ID: {userId}
+        </Text>
+
+        {/* Campo Nome */}
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Nome *</Text>
+          <TextInput
+            style={styles.input}
+            value={name} // Valor do input
+            onChangeText={setName} // Função para atualizar estado
+            placeholder="Digite o nome"
+            placeholderTextColor="#bdc3c7" // Cor do placeholder
+            maxLength={50} // Limite de caracteres
+          />
+        </View>
+
+        {/* Campo Email */}
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Email *</Text>
+          <TextInput
+            style={styles.input}
+            value={email} // Valor do input
+            onChangeText={setEmail} // Função para atualizar estado
+            placeholder="Digite o email"
+            placeholderTextColor="#bdc3c7" // Cor do placeholder
+            keyboardType="email-address" // Teclado específico para email
+            autoCapitalize="none" // Não capitalizar automaticamente
+            maxLength={100} // Limite de caracteres
+          />
+        </View>
+
+        {/* Campo Idade */}
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Idade *</Text>
+          <TextInput
+            style={styles.input}
+            value={age} // Valor do input
+            onChangeText={setAge} // Função para atualizar estado
+            placeholder="Digite a idade"
+            placeholderTextColor="#bdc3c7" // Cor do placeholder
+            keyboardType="numeric" // Teclado numérico
+            maxLength={3} // Limite de caracteres
+          />
+        </View>
+
+        {/* Botões de ação */}
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity
+            style={[styles.button, styles.saveButton]}
+            onPress={handleSave}
+          >
+            <Text style={styles.buttonText}>Salvar Alterações</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.button, styles.cancelButton]}
+            onPress={handleCancel}
+          >
+            <Text style={styles.buttonText}>Cancelar</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    backgroundColor: '#f8f9fa', // Cor de fundo cinza claro
+  },
+  content: {
+    flex: 1, // Ocupa espaço disponível
+    padding: 20, // Espaçamento interno
+  },
+  title: {
+    fontSize: 24, // Tamanho da fonte grande
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    textAlign: 'center', // Alinhamento centralizado
+    marginBottom: 10, // Margem inferior
+  },
+  subtitle: {
+    fontSize: 16, // Tamanho da fonte normal
+    color: '#7f8c8d', // Cor do texto cinza claro
+    textAlign: 'center', // Alinhamento centralizado
+    marginBottom: 30, // Margem inferior
+  },
+  inputGroup: {
+    marginBottom: 20, // Margem inferior
+  },
+  label: {
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: '600', // Peso da fonte semi-negrito
+    color: '#34495e', // Cor do texto cinza
+    marginBottom: 8, // Margem inferior
+  },
+  input: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    borderWidth: 1, // Espessura da borda
+    borderColor: '#ddd', // Cor da borda cinza claro
+    borderRadius: 8, // Cantos arredondados
+    paddingHorizontal: 15, // Espaçamento interno horizontal
+    paddingVertical: 12, // Espaçamento interno vertical
+    fontSize: 16, // Tamanho da fonte
+    color: '#2c3e50', // Cor do texto
+  },
+  buttonContainer: {
+    marginTop: 30, // Margem superior
+  },
+  button: {
+    paddingVertical: 15, // Espaçamento interno vertical
+    borderRadius: 8, // Cantos arredondados
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    marginBottom: 15, // Margem inferior
+  },
+  saveButton: {
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+  },
+  cancelButton: {
+    backgroundColor: '#e74c3c', // Cor de fundo vermelha
+  },
+  buttonText: {
+    color: '#fff', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+---
+
+## ⚙️ 4. Configurações Avançadas do Header
+
+### 🔧 **Propriedades principais do Header:**
+
+#### `headerStyle`
+- Estilização do container do header
+- **Propriedades:** backgroundColor, height, shadowColor, etc.
+
+#### `headerTintColor`
+- Cor dos ícones e texto do header
+- **Tipo:** string (cor)
+
+#### `headerTitleStyle`
+- Estilização do título do header
+- **Propriedades:** fontSize, fontWeight, color, etc.
+
+#### `headerLeft`, `headerRight`
+- Componentes customizados para os lados do header
+- **Tipo:** função que retorna JSX
+
+#### `headerTitle`
+- Componente customizado para o título
+- **Tipo:** string ou função que retorna JSX
+
+### 💡 **Exemplo de Header Customizado:**
+
+```jsx
+// App.js - Configuração avançada do header
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { TouchableOpacity, Text, View, Alert } from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons'; // Certifique-se de instalar
+
+const Stack = createStackNavigator();
+
+// Componente customizado para o título do header
+const CustomHeaderTitle = ({ title, subtitle }) => (
+  <View style={{ alignItems: 'center' }}>
+    <Text style={{ 
+      fontSize: 18, // Tamanho da fonte do título
+      fontWeight: 'bold', // Texto em negrito
+      color: '#fff' // Cor branca
+    }}>
+      {title}
+    </Text>
+    {subtitle && (
+      <Text style={{ 
+        fontSize: 12, // Tamanho da fonte do subtítulo
+        color: '#ecf0f1' // Cor cinza claro
+      }}>
+        {subtitle}
+      </Text>
+    )}
+  </View>
+);
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Home"
+        screenOptions={({ navigation, route }) => ({
+          // Estilo do header
+          headerStyle: {
+            backgroundColor: '#2c3e50', // Cor de fundo cinza escuro
+            height: 90, // Altura personalizada
+            shadowColor: '#000', // Cor da sombra
+            shadowOffset: { width: 0, height: 2 }, // Deslocamento da sombra
+            shadowOpacity: 0.25, // Opacidade da sombra
+            shadowRadius: 4, // Raio da sombra
+            elevation: 5, // Elevação para Android
+          },
+          // Cor dos ícones e texto
+          headerTintColor: '#fff',
+          // Estilo do título
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 18,
+          },
+          // Alinhamento do título
+          headerTitleAlign: 'center',
+          // Botão esquerdo customizado
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ 
+                marginLeft: 15, // Margem esquerda
+                padding: 8 // Espaçamento interno
+              }}
+            >
+              <Icon name="arrow-back" size={24} color="#fff" />
+            </TouchableOpacity>
+          ),
+          // Botão direito customizado
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 15 }}>
+              <TouchableOpacity
+                onPress={() => Alert.alert('Buscar', 'Função de busca')}
+                style={{ marginRight: 15, padding: 8 }}
+              >
+                <Icon name="search" size={24} color="#fff" />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => Alert.alert('Menu', 'Opções do menu')}
+                style={{ padding: 8 }}
+              >
+                <Icon name="more-vert" size={24} color="#fff" />
+              </TouchableOpacity>
+            </View>
+          ),
+        })}
+      >
+        <Stack.Screen 
+          name="Home" 
+          component={HomeScreen}
+          options={{
+            // Título customizado
+            headerTitle: () => (
+              <CustomHeaderTitle 
+                title="Meu App" 
+                subtitle="Versão 1.0" 
+              />
+            ),
+            // Sem botão voltar na home
+            headerLeft: null,
+          }}
+        />
+        
+        <Stack.Screen 
+          name="Profile" 
+          component={ProfileScreen}
+          options={({ route }) => ({
+            // Título dinâmico baseado nos parâmetros
+            title: route.params?.userName ? `${route.params.userName}` : 'Perfil',
+            // Header transparente
+            headerTransparent: true,
+            // Título flutuante
+            headerMode: 'float',
+            // Botões específicos desta tela
+            headerRight: () => (
+              <TouchableOpacity
+                onPress={() => Alert.alert('Editar', 'Editar perfil')}
+                style={{ marginRight: 15, padding: 8 }}
+              >
+                <Icon name="edit" size={24} color="#fff" />
+              </TouchableOpacity>
+            ),
+          })}
+        />
+
+        <Stack.Screen 
+          name="Settings" 
+          component={SettingsScreen}
+          options={{
+            title: 'Configurações',
+            // Header com gradiente (requer biblioteca adicional)
+            headerStyle: {
+              backgroundColor: '#e74c3c', // Cor vermelha
+            },
+            // Esconder header
+            // headerShown: false,
+          }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+```
+
+---
+
+## 🎛️ 5. Hooks de Navegação
+
+### 🔧 **Hooks principais:**
+
+#### `useNavigation()`
+- Acessa o objeto navigation em qualquer componente
+- **Uso:** Quando navigation não é passado como prop
+
+#### `useRoute()`
+- Acessa informações da rota atual
+- **Uso:** Para obter parâmetros em qualquer componente
+
+#### `useFocusEffect()`
+- Executa código quando a tela ganha foco
+- **Uso:** Atualizar dados, analytics, etc.
+
+#### `useIsFocused()`
+- Retorna boolean se a tela está focada
+- **Uso:** Pausar/retomar animações, vídeos, etc.
+
+### 💡 **Exemplo de uso dos Hooks:**
+
+```jsx
+// components/CustomComponent.js
+import React, { useState, useEffect, useCallback } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { 
+  useNavigation, 
+  useRoute, 
+  useFocusEffect,
+  useIsFocused 
+} from '@react-navigation/native';
+
+export default function CustomComponent() {
+  // Hook para acessar navigation
+  const navigation = useNavigation();
+  
+  // Hook para acessar route e parâmetros
+  const route = useRoute();
+  
+  // Hook para verificar se a tela está focada
+  const isFocused = useIsFocused();
+  
+  // Estados do componente
+  const [focusCount, setFocusCount] = useState(0); // Contador de foco
+  const [lastFocusTime, setLastFocusTime] = useState(null); // Último tempo de foco
+
+  // Effect que executa quando a tela ganha foco
+  useFocusEffect(
+    useCallback(() => {
+      console.log('Tela ganhou foco');
+      setFocusCount(prev => prev + 1); // Incrementa contador
+      setLastFocusTime(new Date().toLocaleTimeString()); // Atualiza horário
+      
+      // Cleanup function (executa quando perde foco)
+      return () => {
+        console.log('Tela perdeu foco');
+      };
+    }, [])
+  );
+
+  // Effect baseado no estado de foco
+  useEffect(() => {
+    if (isFocused) {
+      console.log('Componente está focado');
+      // Aqui você pode iniciar timers, animações, etc.
+    } else {
+      console.log('Componente não está focado');
+      // Aqui você pode pausar timers, animações, etc.
+    }
+  }, [isFocused]);
+
+  // Função para navegar usando o hook
+  const handleNavigate = () => {
+    navigation.navigate('Details', {
+      from: route.name, // Nome da tela atual
+      timestamp: new Date().getTime(), // Timestamp atual
+      focusCount: focusCount, // Número de vezes que foi focada
+    });
+  };
+
+  // Função para atualizar opções do header
+  const updateHeaderTitle = () => {
+    navigation.setOptions({
+      title: `Focado ${focusCount}x`, // Título dinâmico
+      headerStyle: {
+        backgroundColor: isFocused ? '#2ecc71' : '#95a5a6', // Cor baseada no foco
+      },
+    });
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Hooks de Navegação</Text>
+      
+      {/* Informações da rota */}
+      <View style={styles.infoCard}>
+        <Text style={styles.infoTitle}>Informações da Rota:</Text>
+        <Text style={styles.infoText}>Nome: {route.name}</Text>
+        <Text style={styles.infoText}>
+          Parâmetros: {JSON.stringify(route.params || {}, null, 2)}
+        </Text>
+        <Text style={styles.infoText}>
+          Está focada: {isFocused ? 'Sim' : 'Não'}
+        </Text>
+        <Text style={styles.infoText}>
+          Focou {focusCount} vezes
+        </Text>
+        {lastFocusTime && (
+          <Text style={styles.infoText}>
+            Último foco: {lastFocusTime}
+          </Text>
+        )}
+      </View>
+
+      {/* Botões de ação */}
+      <TouchableOpacity
+        style={[styles.button, styles.navigateButton]}
+        onPress={handleNavigate}
+      >
+        <Text style={styles.buttonText}>Navegar com Dados</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={[styles.button, styles.headerButton]}
+        onPress={updateHeaderTitle}
+      >
+        <Text style={styles.buttonText}>Atualizar Header</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={[styles.button, styles.backButton]}
+        onPress={() => navigation.goBack()}
+      >
+        <Text style={styles.buttonText}>Voltar</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno
+    backgroundColor: '#f8f9fa', // Cor de fundo cinza claro
+  },
+  title: {
+    fontSize: 24, // Tamanho da fonte grande
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    textAlign: 'center', // Alinhamento centralizado
+    marginBottom: 20, // Margem inferior
+  },
+  infoCard: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 15, // Espaçamento interno
+    borderRadius: 10, // Cantos arredondados
+    marginBottom: 20, // Margem inferior
+    shadowColor: '#000', // Cor da sombra
+    shadowOffset: { width: 0, height: 2 }, // Deslocamento da sombra
+    shadowOpacity: 0.1, // Opacidade da sombra
+    shadowRadius: 4, // Raio da sombra
+    elevation: 3, // Elevação para Android
+  },
+  infoTitle: {
+    fontSize: 18, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    marginBottom: 10, // Margem inferior
+  },
+  infoText: {
+    fontSize: 14, // Tamanho da fonte pequeno
+    color: '#7f8c8d', // Cor do texto cinza claro
+    marginBottom: 5, // Margem inferior
+    lineHeight: 20, // Altura da linha
+  },
+  button: {
+    paddingVertical: 15, // Espaçamento interno vertical
+    paddingHorizontal: 30, // Espaçamento interno horizontal
+    borderRadius: 8, // Cantos arredondados
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    marginBottom: 10, // Margem inferior
+  },
+  navigateButton: {
+    backgroundColor: '#3498db', // Cor de fundo azul
+  },
+  headerButton: {
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+  },
+  backButton: {
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+  },
+  buttonText: {
+    color: '#fff', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+---
+
+## 📚 Resumo e Boas Práticas
+
+### ✅ **Boas práticas:**
+
+1. **Use JavaScript** - Para tipagem dos parâmetros de navegação
+2. **Valide parâmetros** - Sempre verifique se os parâmetros existem
+3. **Loading states** - Mostre loading ao navegar entre telas
+4. **Error handling** - Trate erros de navegação adequadamente
+5. **Performance** - Use `useFocusEffect` para operações custosas
+6. **Navegação profunda** - Implemente deep linking quando necessário
+
+### 🎯 **Métodos de navegação:**
+
+- **`navigate()`** - Vai para uma tela (reutiliza se já existir)
+- **`push()`** - Sempre empilha nova instância da tela
+- **`goBack()`** - Volta para a tela anterior
+- **`popToTop()`** - Vai para a primeira tela da pilha
+- **`replace()`** - Substitui tela atual (sem permitir voltar)
+
+### 🔧 **Hooks essenciais:**
+
+- **`useNavigation()`** - Acesso ao objeto navigation
+- **`useRoute()`** - Acesso aos parâmetros da rota
+- **`useFocusEffect()`** - Executar código no foco da tela
+- **`useIsFocused()`** - Verificar se a tela está focada
+
+---
+
+*Última atualização: Agosto 2025*

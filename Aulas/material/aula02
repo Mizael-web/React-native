@@ -1,0 +1,4633 @@
+
+# React Native - Aula 02: Componentes Fundamentais
+
+## 📋 Índice de Componentes
+
+1. [View](#view) - Container básico
+2. [Text](#text) - Exibição de texto
+3. [Image](#image) - Exibição de imagens
+4. [ScrollView](#scrollview) - Container rolável
+5. [TextInput](#textinput) - Entrada de texto
+6. [Button](#button) - Botão básico
+7. [TouchableOpacity](#touchableopacity) - Toque com opacidade
+8. [Switch](#switch) - Interruptor on/off
+9. [ActivityIndicator](#activityindicator) - Indicador de carregamento
+10. [Alert](#alert) - Alertas do sistema
+11. [SafeAreaView](#safeareaview) - Área segura
+
+---
+
+## View
+
+### 📝 **O que é:**
+
+O **View** é o componente container mais básico do React Native. É equivalente ao `<div>` no HTML e é usado para agrupar outros componentes e criar layouts.
+
+### 🎯 **Para que serve:**
+
+- Container principal para outros componentes
+- Criar layouts com Flexbox
+- Agrupar elementos relacionados
+- Aplicar estilos de background, bordas, padding, margin
+- Capturar gestos e toques do usuário
+
+### 🔧 **Propriedades principais:**
+
+- `style` - Estilos CSS (Flexbox, cores, dimensões, etc.)
+- `onLayout` - Callback quando o layout é calculado
+- `onStartShouldSetResponder` - Para capturar toques
+- `accessible` - Para acessibilidade
+- `testID` - Para testes automatizados
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - View Básica:
+
+```jsx
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text>Eu estou dentro de uma View!</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela disponível
+    backgroundColor: "#f0f0f0", // Cor de fundo cinza claro
+    padding: 20, // Espaçamento interno de 20px
+    justifyContent: "center", // Centraliza verticalmente
+    alignItems: "center", // Centraliza horizontalmente
+  },
+});
+```
+
+#### Exemplo 2 - Views com Flexbox:
+
+```jsx
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.headerText}>Header</Text>
+      </View>
+      <View style={styles.content}>
+        <Text style={styles.contentText}>Conteúdo</Text>
+      </View>
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>Footer</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    flexDirection: "column", // Organiza filhos em coluna (padrão)
+  },
+  header: {
+    flex: 1, // Ocupa 1/4 do espaço
+    backgroundColor: "#3498db",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  content: {
+    flex: 2, // Ocupa 2/4 (metade) do espaço
+    backgroundColor: "#2ecc71",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  footer: {
+    flex: 1, // Ocupa 1/4 do espaço
+    backgroundColor: "#e74c3c",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  headerText: {
+    color: "white",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  contentText: {
+    color: "white",
+    fontSize: 16,
+  },
+  footerText: {
+    color: "white",
+    fontSize: 14,
+  },
+});
+```
+
+#### Exemplo 3 - Views Aninhadas:
+
+```jsx
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.outerContainer}>
+      <Text>Container Externo</Text>
+      <View style={styles.middleContainer}>
+        <Text>Container do Meio</Text>
+        <View style={styles.innerContainer}>
+          <Text style={styles.innerText}>Container Interno</Text>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  outerContainer: {
+    flex: 1,
+    backgroundColor: "#ecf0f1", // Cinza claro
+    padding: 20,
+    justifyContent: "center",
+  },
+  middleContainer: {
+    backgroundColor: "#bdc3c7", // Cinza médio
+    padding: 15,
+    marginTop: 10,
+    borderRadius: 10, // Bordas arredondadas
+    borderWidth: 2,
+    borderColor: "#95a5a6",
+  },
+  innerContainer: {
+    backgroundColor: "#34495e", // Cinza escuro
+    padding: 10,
+    marginTop: 10,
+    borderRadius: 5,
+    alignItems: "center",
+  },
+  innerText: {
+    color: "white",
+    fontWeight: "bold",
+  },
+});
+```
+
+---
+
+## Text
+
+### 📝 **O que é:**
+
+O **Text** é o componente usado para exibir texto na aplicação. É o ÚNICO componente que pode renderizar strings de texto diretamente.
+
+### 🎯 **Para que serve:**
+
+- Renderizar texto na tela
+- Aplicar formatação (negrito, itálico, cores)
+- Criar hierarquias de texto (títulos, parágrafos)
+- Suportar seleção de texto
+- Permitir aninhamento para diferentes estilos
+
+### 🔧 **Propriedades principais:**
+
+- `numberOfLines` - Limita o número de linhas (1, 2, 3, etc.)
+- `ellipsizeMode` - Como cortar texto longo ('head', 'middle', 'tail', 'clip')
+- `selectable` - Permite seleção do texto (true/false)
+- `style` - Estilos de texto (fontSize, color, fontWeight, etc.)
+- `onPress` - Função executada ao tocar no texto
+- `accessible` - Para acessibilidade
+- `allowFontScaling` - Permite scaling da fonte (true/false)
+
+### 💡 **Valores possíveis para propriedades:**
+
+#### `numberOfLines`:
+
+- `1` - Uma linha apenas
+- `2` - Duas linhas
+- `undefined` - Sem limite (padrão)
+
+#### `ellipsizeMode`:
+
+- `'tail'` - Corta no final (...final)
+- `'head'` - Corta no início (início...)
+- `'middle'` - Corta no meio (iní...nal)
+- `'clip'` - Corta sem reticências
+
+#### `selectable`:
+
+- `true` - Texto pode ser selecionado
+- `false` - Texto não pode ser selecionado (padrão)
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Texto Básico:
+
+```jsx
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text>Texto simples</Text>
+      <Text style={styles.styledText}>Texto com estilo</Text>
+      <Text style={styles.bigText}>Texto grande</Text>
+      <Text style={styles.coloredText}>Texto colorido</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "center",
+  },
+  styledText: {
+    fontSize: 18, // Tamanho da fonte
+    fontWeight: "bold", // Peso da fonte (normal, bold, 100-900)
+    marginTop: 10,
+  },
+  bigText: {
+    fontSize: 24,
+    color: "#e74c3c", // Cor vermelha
+    marginTop: 10,
+  },
+  coloredText: {
+    fontSize: 16,
+    color: "#3498db", // Cor azul
+    fontStyle: "italic", // Estilo itálico
+    marginTop: 10,
+  },
+});
+```
+
+#### Exemplo 2 - Propriedade `numberOfLines`:
+
+```jsx
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  const longText =
+    "Este é um texto muito longo que demonstra como a propriedade numberOfLines funciona limitando a quantidade de linhas exibidas na tela e cortando o restante com reticências.";
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Sem limite (padrão):</Text>
+      <Text style={styles.textBox}>{longText}</Text>
+
+      <Text style={styles.title}>1 linha apenas:</Text>
+      <Text numberOfLines={1} style={styles.textBox}>
+        {longText}
+      </Text>
+
+      <Text style={styles.title}>2 linhas apenas:</Text>
+      <Text numberOfLines={2} style={styles.textBox}>
+        {longText}
+      </Text>
+
+      <Text style={styles.title}>3 linhas apenas:</Text>
+      <Text numberOfLines={3} style={styles.textBox}>
+        {longText}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginTop: 15,
+    marginBottom: 5,
+    color: "#2c3e50",
+  },
+  textBox: {
+    backgroundColor: "#f8f9fa",
+    padding: 10,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: "#dee2e6",
+  },
+});
+```
+
+#### Exemplo 3 - Propriedade `ellipsizeMode`:
+
+```jsx
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  const longText =
+    "Este é um exemplo de texto longo para demonstrar ellipsizeMode";
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>ellipsizeMode="tail" (padrão):</Text>
+      <Text numberOfLines={1} ellipsizeMode="tail" style={styles.textBox}>
+        {longText}
+      </Text>
+
+      <Text style={styles.title}>ellipsizeMode="head":</Text>
+      <Text numberOfLines={1} ellipsizeMode="head" style={styles.textBox}>
+        {longText}
+      </Text>
+
+      <Text style={styles.title}>ellipsizeMode="middle":</Text>
+      <Text numberOfLines={1} ellipsizeMode="middle" style={styles.textBox}>
+        {longText}
+      </Text>
+
+      <Text style={styles.title}>ellipsizeMode="clip":</Text>
+      <Text numberOfLines={1} ellipsizeMode="clip" style={styles.textBox}>
+        {longText}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginTop: 15,
+    marginBottom: 5,
+    color: "#2c3e50",
+  },
+  textBox: {
+    backgroundColor: "#f8f9fa",
+    padding: 10,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: "#dee2e6",
+  },
+});
+```
+
+#### Exemplo 4 - Propriedade `selectable`:
+
+```jsx
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Texto NÃO selecionável (padrão):</Text>
+      <Text selectable={false} style={styles.nonSelectable}>
+        Tente selecionar este texto - você não conseguirá! A propriedade
+        selectable está definida como false.
+      </Text>
+
+      <Text style={styles.title}>Texto selecionável:</Text>
+      <Text selectable={true} style={styles.selectable}>
+        Faça um toque longo neste texto para selecioná-lo! A propriedade
+        selectable está definida como true.
+      </Text>
+
+      <Text style={styles.instruction}>
+        💡 Dica: Para selecionar texto, mantenha pressionado (toque longo) no
+        texto selecionável.
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginTop: 20,
+    marginBottom: 10,
+    color: "#2c3e50",
+  },
+  nonSelectable: {
+    backgroundColor: "#ffebee",
+    padding: 15,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: "#f44336",
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  selectable: {
+    backgroundColor: "#e8f5e8",
+    padding: 15,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: "#4caf50",
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  instruction: {
+    marginTop: 20,
+    fontStyle: "italic",
+    color: "#666",
+    textAlign: "center",
+    backgroundColor: "#fff3cd",
+    padding: 10,
+    borderRadius: 5,
+  },
+});
+```
+
+#### Exemplo 5 - Propriedade `onPress`:
+
+```jsx
+import React, { useState } from "react";
+import { View, Text, StyleSheet, Alert } from "react-native";
+
+export default function App() {
+  const [pressCount, setPressCount] = useState(0);
+
+  const handleSimplePress = () => {
+    Alert.alert("Texto Tocado!", "Você tocou no texto clicável!");
+  };
+
+  const handleCountPress = () => {
+    setPressCount(pressCount + 1);
+  };
+
+  const resetCount = () => {
+    setPressCount(0);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Texto com onPress simples:</Text>
+      <Text onPress={handleSimplePress} style={styles.clickableText}>
+        👆 Toque aqui para mostrar um alerta!
+      </Text>
+
+      <Text style={styles.title}>Contador de toques:</Text>
+      <Text onPress={handleCountPress} style={styles.counterText}>
+        🔢 Toques: {pressCount} (toque para aumentar)
+      </Text>
+
+      <Text onPress={resetCount} style={styles.resetText}>
+        🔄 Resetar contador
+      </Text>
+
+      <Text style={styles.instruction}>
+        💡 Textos com onPress funcionam como botões, mas mantêm a aparência de
+        texto.
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginTop: 20,
+    marginBottom: 10,
+    color: "#2c3e50",
+  },
+  clickableText: {
+    backgroundColor: "#007bff",
+    color: "white",
+    padding: 15,
+    borderRadius: 8,
+    textAlign: "center",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  counterText: {
+    backgroundColor: "#28a745",
+    color: "white",
+    padding: 15,
+    borderRadius: 8,
+    textAlign: "center",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  resetText: {
+    backgroundColor: "#dc3545",
+    color: "white",
+    padding: 10,
+    borderRadius: 8,
+    textAlign: "center",
+    fontSize: 14,
+    marginTop: 10,
+  },
+  instruction: {
+    marginTop: 20,
+    fontStyle: "italic",
+    color: "#666",
+    textAlign: "center",
+    backgroundColor: "#fff3cd",
+    padding: 10,
+    borderRadius: 5,
+  },
+});
+```
+
+#### Exemplo 6 - Propriedade `allowFontScaling`:
+
+```jsx
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>allowFontScaling={true} (padrão):</Text>
+      <Text allowFontScaling={true} style={styles.scalableText}>
+        Este texto pode ter seu tamanho alterado pelas configurações de
+        acessibilidade do dispositivo.
+      </Text>
+
+      <Text style={styles.title}>allowFontScaling={false}:</Text>
+      <Text allowFontScaling={false} style={styles.nonScalableText}>
+        Este texto sempre manterá o tamanho original, independente das
+        configurações de acessibilidade.
+      </Text>
+
+      <Text style={styles.instruction}>
+        💡 Para testar: vá em Configurações > Acessibilidade > Tamanho da Fonte
+        e altere o tamanho. Apenas o primeiro texto será afetado.
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginTop: 20,
+    marginBottom: 10,
+    color: "#2c3e50",
+  },
+  scalableText: {
+    backgroundColor: "#e3f2fd",
+    padding: 15,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: "#2196f3",
+    fontSize: 16,
+    lineHeight: 24,
+  },
+  nonScalableText: {
+    backgroundColor: "#fce4ec",
+    padding: 15,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: "#e91e63",
+    fontSize: 16,
+    lineHeight: 24,
+  },
+  instruction: {
+    marginTop: 20,
+    fontStyle: "italic",
+    color: "#666",
+    textAlign: "center",
+    backgroundColor: "#fff3cd",
+    padding: 10,
+    borderRadius: 5,
+    fontSize: 12,
+  },
+});
+```
+
+#### Exemplo 7 - Combinando Múltiplas Propriedades:
+
+```jsx
+import React, { useState } from "react";
+import { View, Text, StyleSheet, Alert } from "react-native";
+
+export default function App() {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const handleToggleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  const longText =
+    "Este é um texto muito longo que demonstra como combinar múltiplas propriedades do componente Text. Você pode tocar para expandir ou contrair o texto, e também pode selecioná-lo para copiar. É uma demonstração prática de como usar numberOfLines, ellipsizeMode, selectable e onPress juntos.";
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>📱 Texto Interativo Completo</Text>
+
+      <Text
+        numberOfLines={isExpanded ? undefined : 2}
+        ellipsizeMode="tail"
+        selectable={true}
+        onPress={handleToggleExpand}
+        allowFontScaling={true}
+        style={styles.interactiveText}
+      >
+        {longText}
+      </Text>
+
+      <Text style={styles.instruction}>
+        👆 Toque para {isExpanded ? "contrair" : "expandir"} | Toque longo para
+        selecionar
+      </Text>
+
+      <Text style={styles.properties}>
+        🔧 Propriedades ativas: • numberOfLines:{" "}
+        {isExpanded ? "undefined" : "2"}• ellipsizeMode: "tail" • selectable: true
+        • onPress: função • allowFontScaling: true
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 20,
+    color: "#2c3e50",
+  },
+  interactiveText: {
+    backgroundColor: "#f8f9fa",
+    padding: 20,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: "#007bff",
+    fontSize: 16,
+    lineHeight: 24,
+    color: "#333",
+  },
+  instruction: {
+    textAlign: "center",
+    marginTop: 10,
+    color: "#007bff",
+    fontWeight: "bold",
+    fontSize: 14,
+  },
+  properties: {
+    marginTop: 20,
+    backgroundColor: "#e9ecef",
+    padding: 15,
+    borderRadius: 8,
+    fontSize: 12,
+    color: "#495057",
+    lineHeight: 18,
+  },
+});
+```
+
+---
+
+## Image
+
+### 📝 **O que é:**
+
+O **Image** é o componente usado para exibir imagens locais ou remotas na aplicação.
+
+### 🎯 **Para que serve:**
+
+- Exibir imagens locais (arquivos do projeto)
+- Exibir imagens remotas (URLs da internet)
+- Redimensionar imagens automaticamente
+- Aplicar diferentes modos de redimensionamento
+- Cachear imagens automaticamente
+
+### 🔧 **Propriedades principais:**
+
+- `source` - Fonte da imagem (local ou remota)
+- `style` - Estilos (width, height, borderRadius, etc.)
+- `resizeMode` - Como redimensionar a imagem
+- `onLoad` - Callback quando imagem carrega
+- `onError` - Callback quando há erro
+- `accessible` - Para acessibilidade
+- `testID` - Para testes
+
+### 💡 **Valores possíveis para `resizeMode`:**
+
+- `'cover'` - Preenche todo container, pode cortar imagem
+- `'contain'` - Imagem inteira visível, pode ter espaços vazios
+- `'stretch'` - Estica imagem para preencher (pode distorcer)
+- `'repeat'` - Repete a imagem como pattern
+- `'center'` - Centraliza sem redimensionar
+
+### 💡 **Tipos de `source`:**
+
+- **Local**: `require('./caminho/imagem.png')`
+- **Remota**: `{uri: 'https://exemplo.com/imagem.jpg'}`
+- **Base64**: `{uri: 'data:image/png;base64,iVBORw0KGgo...'}`
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Imagens Básicas:
+
+```jsx
+import React from "react";
+import { View, Image, StyleSheet, Text } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Imagens Básicas</Text>
+
+      {/* Imagem local */}
+      <Image source={require("./assets/icon.png")} style={styles.localImage} />
+
+      {/* Imagem remota */}
+      <Image
+        source={{ uri: "https://picsum.photos/200/200" }}
+        style={styles.remoteImage}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 20,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+  localImage: {
+    width: 100, // Largura obrigatória
+    height: 100, // Altura obrigatória
+    marginBottom: 20,
+    borderRadius: 10, // Bordas arredondadas
+  },
+  remoteImage: {
+    width: 150,
+    height: 150,
+    borderRadius: 75, // Imagem circular (metade da width/height)
+    borderWidth: 3,
+    borderColor: "#3498db",
+  },
+});
+```
+
+#### Exemplo 2 - Modos de Redimensionamento:
+
+```jsx
+import React from "react";
+import { View, Image, StyleSheet, Text, ScrollView } from "react-native";
+
+export default function App() {
+  const imageUrl = "https://picsum.photos/400/300";
+
+  return (
+    <ScrollView style={styles.container}>
+      <Text style={styles.title}>Modos de Redimensionamento</Text>
+
+      {/* Cover - preenche, pode cortar */}
+      <Text style={styles.subtitle}>resizeMode="cover"</Text>
+      <Image
+        source={{ uri: imageUrl }}
+        style={styles.imageBox}
+        resizeMode="cover"
+      />
+
+      {/* Contain - imagem inteira, pode ter espaços */}
+      <Text style={styles.subtitle}>resizeMode="contain"</Text>
+      <Image
+        source={{ uri: imageUrl }}
+        style={styles.imageBox}
+        resizeMode="contain"
+      />
+
+      {/* Stretch - estica, pode distorcer */}
+      <Text style={styles.subtitle}>resizeMode="stretch"</Text>
+      <Image
+        source={{ uri: imageUrl }}
+        style={styles.imageBox}
+        resizeMode="stretch"
+      />
+
+      {/* Center - centraliza sem redimensionar */}
+      <Text style={styles.subtitle}>resizeMode="center"</Text>
+      <Image
+        source={{ uri: imageUrl }}
+        style={styles.imageBox}
+        resizeMode="center"
+      />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 20,
+  },
+  subtitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginTop: 15,
+    marginBottom: 5,
+    color: "#34495e",
+  },
+  imageBox: {
+    width: "100%",
+    height: 200,
+    backgroundColor: "#ecf0f1", // Cor de fundo para ver os espaços
+    borderWidth: 1,
+    borderColor: "#bdc3c7",
+    marginBottom: 10,
+  },
+});
+```
+
+#### Exemplo 3 - Imagens com Eventos:
+
+```jsx
+import React, { useState } from "react";
+import {
+  View,
+  Image,
+  StyleSheet,
+  Text,
+  ActivityIndicator,
+  Alert,
+} from "react-native";
+
+export default function App() {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  const handleImageLoad = () => {
+    setLoading(false);
+    console.log("Imagem carregada com sucesso!");
+  };
+
+  const handleImageError = (errorEvent) => {
+    setLoading(false);
+    setError(true);
+    Alert.alert("Erro", "Falha ao carregar a imagem");
+    console.log("Erro ao carregar imagem:", errorEvent.nativeEvent.error);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Imagem com Eventos</Text>
+
+      <View style={styles.imageContainer}>
+        {loading && (
+          <ActivityIndicator
+            size="large"
+            color="#3498db"
+            style={styles.loader}
+          />
+        )}
+
+        {error ? (
+          <Text style={styles.errorText}>❌ Erro ao carregar</Text>
+        ) : (
+          <Image
+            source={{ uri: "https://picsum.photos/300/200" }}
+            style={styles.image}
+            onLoad={handleImageLoad}
+            onError={handleImageError}
+            resizeMode="cover"
+          />
+        )}
+      </View>
+
+      <Text style={styles.status}>
+        Status: {loading ? "Carregando..." : error ? "Erro" : "Carregada"}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 20,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+  imageContainer: {
+    width: 300,
+    height: 200,
+    backgroundColor: "#ecf0f1",
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 20,
+    position: "relative",
+  },
+  image: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 10,
+  },
+  loader: {
+    position: "absolute",
+    zIndex: 1,
+  },
+  errorText: {
+    fontSize: 16,
+    color: "#e74c3c",
+    textAlign: "center",
+  },
+});
+```
+
+---
+
+## ScrollView
+
+### 📝 **O que é:**
+
+O **ScrollView** é um container que permite rolagem quando o conteúdo excede o tamanho da tela.
+
+### 🎯 **Para que serve:**
+
+- Criar áreas roláveis quando há muito conteúdo
+- Scroll vertical ou horizontal
+- Scroll suave com animações
+- Controle sobre comportamento de scroll
+- Refresh control (puxar para atualizar)
+
+### 🔧 **Propriedades principais:**
+
+- `horizontal` - Scroll horizontal (true/false)
+- `showsVerticalScrollIndicator` - Mostra barra de scroll vertical (true/false)
+- `showsHorizontalScrollIndicator` - Mostra barra de scroll horizontal (true/false)
+- `bounces` - Efeito borracha no iOS (true/false)
+- `scrollEnabled` - Habilita/desabilita scroll (true/false)
+- `contentContainerStyle` - Estilo do conteúdo interno
+- `onScroll` - Callback durante scroll
+- `refreshControl` - Componente de refresh
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - ScrollView Vertical Básico:
+
+```jsx
+import React from "react";
+import { ScrollView, View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <ScrollView style={styles.scrollView}>
+      <View style={styles.container}>
+        <Text style={styles.title}>Lista de Itens</Text>
+
+        {/* Gerando 20 itens para demonstrar scroll */}
+        {Array.from({ length: 20 }, (_, index) => (
+          <View key={index} style={styles.item}>
+            <Text style={styles.itemText}>Item {index + 1}</Text>
+            <Text style={styles.itemDescription}>
+              Descrição do item número {index + 1}
+            </Text>
+          </View>
+        ))}
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  scrollView: {
+    flex: 1,
+    backgroundColor: "#f8f9fa",
+  },
+  container: {
+    padding: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 20,
+    color: "#2c3e50",
+  },
+  item: {
+    backgroundColor: "white",
+    padding: 15,
+    marginVertical: 5,
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
+  },
+  itemText: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: "#34495e",
+  },
+  itemDescription: {
+    fontSize: 14,
+    color: "#7f8c8d",
+    marginTop: 5,
+  },
+});
+```
+
+#### Exemplo 2 - ScrollView Horizontal:
+
+```jsx
+import React from "react";
+import { ScrollView, View, Text, StyleSheet } from "react-native";
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Scroll Horizontal</Text>
+
+      <ScrollView
+        horizontal={true} // Scroll horizontal
+        showsHorizontalScrollIndicator={false} // Oculta barra de scroll
+        style={styles.horizontalScroll}
+      >
+        {Array.from({ length: 10 }, (_, index) => (
+          <View key={index} style={styles.card}>
+            <Text style={styles.cardTitle}>Card {index + 1}</Text>
+            <Text style={styles.cardText}>Conteúdo do card</Text>
+          </View>
+        ))}
+      </ScrollView>
+
+      <Text style={styles.subtitle}>Scroll Vertical Normal</Text>
+
+      <ScrollView style={styles.verticalScroll}>
+        {Array.from({ length: 15 }, (_, index) => (
+          <View key={index} style={styles.listItem}>
+            <Text>Item vertical {index + 1}</Text>
+          </View>
+        ))}
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#f8f9fa",
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 15,
+  },
+  subtitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    marginTop: 20,
+    marginBottom: 10,
+  },
+  horizontalScroll: {
+    maxHeight: 120,
+  },
+  card: {
+    width: 150, // Largura fixa para scroll horizontal
+    height: 100,
+    backgroundColor: "#3498db",
+    marginRight: 10,
+    borderRadius: 10,
+    padding: 15,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  cardTitle: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  cardText: {
+    color: "white",
+    fontSize: 12,
+    marginTop: 5,
+  },
+  verticalScroll: {
+    flex: 1,
+    marginTop: 10,
+  },
+  listItem: {
+    backgroundColor: "white",
+    padding: 15,
+    marginVertical: 2,
+    borderRadius: 5,
+  },
+});
+```
+
+---
+
+## TextInput
+
+### 📝 **O que é:**
+
+O **TextInput** é o componente para entrada de texto pelo usuário.
+
+### 🎯 **Para que serve:**
+
+- Capturar entrada de texto do usuário
+- Formulários e campos de pesquisa
+- Diferentes tipos de teclado
+- Validação de entrada
+- Formatação automática
+
+### 🔧 **Propriedades principais:**
+
+- `value` - Valor atual do campo
+- `onChangeText` - Callback quando texto muda
+- `placeholder` - Texto de exemplo
+- `keyboardType` - Tipo de teclado
+- `secureTextEntry` - Oculta texto (senha)
+- `multiline` - Permite múltiplas linhas
+- `editable` - Habilita/desabilita edição
+- `maxLength` - Limite de caracteres
+
+### 💡 **Valores para `keyboardType`:**
+
+- `'default'` - Teclado padrão
+- `'numeric'` - Apenas números
+- `'email-address'` - Formato de email
+- `'phone-pad'` - Teclado de telefone
+- `'url'` - Formato de URL
+- `'number-pad'` - Apenas números (sem símbolos)
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - TextInputs Básicos:
+
+```jsx
+import React, { useState } from "react";
+import { View, TextInput, Text, StyleSheet, ScrollView } from "react-native";
+
+export default function App() {
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [telefone, setTelefone] = useState("");
+  const [observacoes, setObservacoes] = useState("");
+
+  return (
+    <ScrollView style={styles.container}>
+      <Text style={styles.title}>Formulário de Cadastro</Text>
+
+      {/* Input de texto normal */}
+      <Text style={styles.label}>Nome Completo:</Text>
+      <TextInput
+        value={nome}
+        onChangeText={setNome}
+        placeholder="Digite seu nome completo"
+        style={styles.input}
+        maxLength={50} // Máximo 50 caracteres
+      />
+
+      {/* Input de email */}
+      <Text style={styles.label}>Email:</Text>
+      <TextInput
+        value={email}
+        onChangeText={setEmail}
+        placeholder="exemplo@email.com"
+        style={styles.input}
+        keyboardType="email-address" // Teclado de email
+        autoCapitalize="none" // Sem auto maiúscula
+        autoCorrect={false} // Sem correção automática
+      />
+
+      {/* Input de senha */}
+      <Text style={styles.label}>Senha:</Text>
+      <TextInput
+        value={senha}
+        onChangeText={setSenha}
+        placeholder="Digite sua senha"
+        style={styles.input}
+        secureTextEntry={true} // Oculta o texto
+        maxLength={20}
+      />
+
+      {/* Input de telefone */}
+      <Text style={styles.label}>Telefone:</Text>
+      <TextInput
+        value={telefone}
+        onChangeText={setTelefone}
+        placeholder="(11) 99999-9999"
+        style={styles.input}
+        keyboardType="phone-pad" // Teclado de telefone
+      />
+
+      {/* Input multilinha */}
+      <Text style={styles.label}>Observações:</Text>
+      <TextInput
+        value={observacoes}
+        onChangeText={setObservacoes}
+        placeholder="Digite suas observações aqui..."
+        style={[styles.input, styles.multilineInput]}
+        multiline={true} // Múltiplas linhas
+        numberOfLines={4} // Altura inicial
+        textAlignVertical="top" // Texto no topo
+      />
+
+      {/* Exibindo os valores */}
+      <View style={styles.output}>
+        <Text style={styles.outputTitle}>Valores Digitados:</Text>
+        <Text>Nome: {nome}</Text>
+        <Text>Email: {email}</Text>
+        <Text>Senha: {"*".repeat(senha.length)}</Text>
+        <Text>Telefone: {telefone}</Text>
+        <Text>Observações: {observacoes}</Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#f8f9fa",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 30,
+    color: "#2c3e50",
+  },
+  label: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginBottom: 5,
+    marginTop: 15,
+    color: "#34495e",
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#bdc3c7",
+    borderRadius: 8,
+    padding: 12,
+    fontSize: 16,
+    backgroundColor: "white",
+  },
+  multilineInput: {
+    height: 100, // Altura fixa para multilinha
+    textAlignVertical: "top",
+  },
+  output: {
+    marginTop: 30,
+    padding: 15,
+    backgroundColor: "#ecf0f1",
+    borderRadius: 8,
+  },
+  outputTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 10,
+    color: "#2c3e50",
+  },
+});
+```
+
+---
+
+## Button
+
+### 📝 **O que é:**
+
+O **Button** é o componente básico de botão do React Native.
+
+### 🎯 **Para que serve:**
+
+- Criar botões clicáveis
+- Executar ações quando pressionado
+- Interface simples e padrão
+- Botões com texto apenas
+
+### 🔧 **Propriedades principais:**
+
+- `title` - Texto do botão (obrigatório)
+- `onPress` - Função executada ao pressionar (obrigatório)
+- `color` - Cor do botão (varia por plataforma)
+- `disabled` - Desabilita o botão (true/false)
+- `accessibilityLabel` - Para acessibilidade
+- `testID` - Para testes
+
+### 💡 **Limitações do Button:**
+
+- Estilo fixo (não personalizável)
+- Apenas texto (sem ícones)
+- Aparência varia entre iOS/Android
+- Para mais personalização, use TouchableOpacity
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Buttons Básicos:
+
+```jsx
+import React, { useState } from "react";
+import { View, Button, Text, StyleSheet, Alert } from "react-native";
+
+export default function App() {
+  const [contador, setContador] = useState(0);
+  const [botaoHabilitado, setBotaoHabilitado] = useState(true);
+
+  const mostrarAlerta = () => {
+    Alert.alert(
+      "Alerta!", // Título
+      "Você clicou no botão!", // Mensagem
+      [{ text: "OK", onPress: () => console.log("OK pressionado") }]
+    );
+  };
+
+  const incrementarContador = () => {
+    setContador(contador + 1);
+  };
+
+  const resetarContador = () => {
+    setContador(0);
+  };
+
+  const alternarBotao = () => {
+    setBotaoHabilitado(!botaoHabilitado);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Exemplos de Button</Text>
+
+      {/* Botão básico */}
+      <View style={styles.buttonContainer}>
+        <Button
+          title="Mostrar Alerta"
+          onPress={mostrarAlerta}
+          color="#e74c3c" // Cor vermelha
+        />
+      </View>
+
+      {/* Contador */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Contador: {contador}</Text>
+
+        <View style={styles.buttonContainer}>
+          <Button
+            title="Incrementar"
+            onPress={incrementarContador}
+            color="#2ecc71" // Cor verde
+          />
+        </View>
+
+        <View style={styles.buttonContainer}>
+          <Button
+            title="Resetar"
+            onPress={resetarContador}
+            color="#f39c12" // Cor laranja
+          />
+        </View>
+      </View>
+
+      {/* Botão habilitado/desabilitado */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>
+          Botão {botaoHabilitado ? "Habilitado" : "Desabilitado"}
+        </Text>
+
+        <View style={styles.buttonContainer}>
+          <Button
+            title="Botão de Teste"
+            onPress={() => Alert.alert("Sucesso", "Botão funcionando!")}
+            disabled={!botaoHabilitado} // Desabilita baseado no estado
+            color="#9b59b6"
+          />
+        </View>
+
+        <View style={styles.buttonContainer}>
+          <Button
+            title={botaoHabilitado ? "Desabilitar" : "Habilitar"}
+            onPress={alternarBotao}
+            color="#34495e"
+          />
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#f8f9fa",
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 30,
+    color: "#2c3e50",
+  },
+  section: {
+    marginVertical: 20,
+    padding: 15,
+    backgroundColor: "white",
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    textAlign: "center",
+    marginBottom: 15,
+    color: "#34495e",
+  },
+  buttonContainer: {
+    marginVertical: 8,
+  },
+});
+```
+
+---
+
+## TouchableOpacity
+
+### 📝 **O que é:**
+
+O **TouchableOpacity** é um wrapper que detecta toques e reduz a opacidade quando pressionado.
+
+### 🎯 **Para que serve:**
+
+- Criar botões personalizados
+- Aplicar efeito de opacidade ao toque
+- Maior flexibilidade que Button
+- Pode conter qualquer conteúdo (texto, imagem, views)
+
+### 🔧 **Propriedades principais:**
+
+- `onPress` - Função executada ao pressionar
+- `activeOpacity` - Opacidade quando pressionado (0 a 1)
+- `disabled` - Desabilita o toque (true/false)
+- `style` - Estilos personalizados
+- `onPressIn` - Callback quando toque inicia
+- `onPressOut` - Callback quando toque termina
+- `onLongPress` - Callback para toque longo
+
+### 💡 **Valores para `activeOpacity`:**
+
+- `0.2` - Muito transparente
+- `0.5` - Meio transparente
+- `0.7` - Padrão do React Native
+- `1.0` - Sem efeito de opacidade
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - TouchableOpacity Básico:
+
+```jsx
+import React, { useState } from "react";
+import { View, TouchableOpacity, Text, StyleSheet, Alert } from "react-native";
+
+export default function App() {
+  const [contador, setContador] = useState(0);
+  const [corBotao, setCorBotao] = useState("#3498db");
+
+  const incrementar = () => {
+    setContador(contador + 1);
+  };
+
+  const decrementar = () => {
+    setContador(contador - 1);
+  };
+
+  const resetar = () => {
+    setContador(0);
+  };
+
+  const mudarCor = () => {
+    const cores = ["#3498db", "#e74c3c", "#2ecc71", "#f39c12", "#9b59b6"];
+    const corAtual = cores.indexOf(corBotao);
+    const proximaCor = cores[(corAtual + 1) % cores.length];
+    setCorBotao(proximaCor);
+  };
+
+  const botaoLongo = () => {
+    Alert.alert("Toque Longo", "Você segurou o botão!");
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>TouchableOpacity Examples</Text>
+
+      {/* Contador */}
+      <View style={styles.section}>
+        <Text style={styles.counter}>Contador: {contador}</Text>
+
+        <View style={styles.buttonRow}>
+          <TouchableOpacity
+            style={[styles.button, styles.decrementButton]}
+            onPress={decrementar}
+            activeOpacity={0.6} // Opacidade personalizada
+          >
+            <Text style={styles.buttonText}>-</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.button, styles.resetButton]}
+            onPress={resetar}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.buttonText}>Reset</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.button, styles.incrementButton]}
+            onPress={incrementar}
+            activeOpacity={0.6}
+          >
+            <Text style={styles.buttonText}>+</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* Botão que muda de cor */}
+      <TouchableOpacity
+        style={[styles.colorButton, { backgroundColor: corBotao }]}
+        onPress={mudarCor}
+        activeOpacity={0.7}
+      >
+        <Text style={styles.colorButtonText}>Toque para Mudar Cor</Text>
+      </TouchableOpacity>
+
+      {/* Botão com toque longo */}
+      <TouchableOpacity
+        style={styles.longPressButton}
+        onPress={() => Alert.alert("Toque Normal", "Toque rápido!")}
+        onLongPress={botaoLongo}
+        activeOpacity={0.5}
+      >
+        <Text style={styles.longPressText}>
+          Toque normal ou segure (toque longo)
+        </Text>
+      </TouchableOpacity>
+
+      {/* Botão desabilitado */}
+      <TouchableOpacity
+        style={[styles.button, styles.disabledButton]}
+        onPress={() =>
+          Alert.alert("Impossível", "Este botão está desabilitado")
+        }
+        disabled={true} // Botão desabilitado
+        activeOpacity={0.3}
+      >
+        <Text style={[styles.buttonText, styles.disabledText]}>
+          Botão Desabilitado
+        </Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#f8f9fa",
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 30,
+    color: "#2c3e50",
+  },
+  section: {
+    backgroundColor: "white",
+    padding: 20,
+    borderRadius: 10,
+    marginBottom: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
+  },
+  counter: {
+    fontSize: 20,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 20,
+    color: "#34495e",
+  },
+  buttonRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  button: {
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
+    minWidth: 80,
+  },
+  decrementButton: {
+    backgroundColor: "#e74c3c",
+  },
+  incrementButton: {
+    backgroundColor: "#2ecc71",
+  },
+  resetButton: {
+    backgroundColor: "#f39c12",
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  colorButton: {
+    padding: 20,
+    borderRadius: 10,
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  colorButtonText: {
+    color: "white",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  longPressButton: {
+    backgroundColor: "#9b59b6",
+    padding: 20,
+    borderRadius: 10,
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  longPressText: {
+    color: "white",
+    fontSize: 16,
+    textAlign: "center",
+  },
+  disabledButton: {
+    backgroundColor: "#bdc3c7",
+  },
+});
+```
+
+---
+
+## Switch
+
+### 📝 **O que é:**
+
+O **Switch** é um componente de interruptor on/off, como um botão liga/desliga.
+
+### 🎯 **Para que serve:**
+
+- Criar controles de liga/desliga
+- Configurações booleanas (true/false)
+- Alternativas sim/não
+- Configurações de preferências
+
+### 🔧 **Propriedades principais:**
+
+- `value` - Estado atual (true/false)
+- `onValueChange` - Callback quando muda
+- `disabled` - Desabilita o switch (true/false)
+- `trackColor` - Cores da trilha (objeto com false/true)
+- `thumbColor` - Cor do botão
+- `ios_backgroundColor` - Cor de fundo no iOS
+
+### 💡 **Exemplos práticos:**
+
+```jsx
+import React, { useState } from "react";
+import { View, Switch, Text, StyleSheet, ScrollView } from "react-native";
+
+export default function App() {
+  const [notificacoes, setNotificacoes] = useState(false);
+  const [modoEscuro, setModoEscuro] = useState(false);
+  const [localizacao, setLocalizacao] = useState(true);
+  const [bluetooth, setBluetooth] = useState(false);
+
+  return (
+    <ScrollView style={[styles.container, modoEscuro && styles.darkContainer]}>
+      <Text style={[styles.title, modoEscuro && styles.darkText]}>
+        Configurações
+      </Text>
+
+      {/* Switch básico */}
+      <View style={styles.setting}>
+        <Text style={[styles.settingText, modoEscuro && styles.darkText]}>
+          Notificações Push
+        </Text>
+        <Switch value={notificacoes} onValueChange={setNotificacoes} />
+      </View>
+
+      {/* Switch com cores personalizadas */}
+      <View style={styles.setting}>
+        <Text style={[styles.settingText, modoEscuro && styles.darkText]}>
+          Modo Escuro
+        </Text>
+        <Switch
+          value={modoEscuro}
+          onValueChange={setModoEscuro}
+          trackColor={{ false: "#767577", true: "#81b0ff" }} // Cores da trilha
+          thumbColor={modoEscuro ? "#f5dd4b" : "#f4f3f4"} // Cor do botão
+        />
+      </View>
+
+      {/* Switch para localização */}
+      <View style={styles.setting}>
+        <Text style={[styles.settingText, modoEscuro && styles.darkText]}>
+          Serviços de Localização
+        </Text>
+        <Switch
+          value={localizacao}
+          onValueChange={setLocalizacao}
+          trackColor={{ false: "#ff6b6b", true: "#51cf66" }}
+          thumbColor="#ffffff"
+        />
+      </View>
+
+      {/* Switch desabilitado */}
+      <View style={styles.setting}>
+        <Text style={[styles.settingText, styles.disabledText]}>
+          Bluetooth (Desabilitado)
+        </Text>
+        <Switch
+          value={bluetooth}
+          onValueChange={setBluetooth}
+          disabled={true} // Switch desabilitado
+          trackColor={{ false: "#cccccc", true: "#cccccc" }}
+          thumbColor="#999999"
+        />
+      </View>
+
+      {/* Status das configurações */}
+      <View style={[styles.status, modoEscuro && styles.darkStatus]}>
+        <Text style={[styles.statusTitle, modoEscuro && styles.darkText]}>
+          Status Atual:
+        </Text>
+        <Text style={[styles.statusText, modoEscuro && styles.darkText]}>
+          • Notificações: {notificacoes ? "Ativadas" : "Desativadas"}
+        </Text>
+        <Text style={[styles.statusText, modoEscuro && styles.darkText]}>
+          • Modo Escuro: {modoEscuro ? "Ativado" : "Desativado"}
+        </Text>
+        <Text style={[styles.statusText, modoEscuro && styles.darkText]}>
+          • Localização: {localizacao ? "Ativada" : "Desativada"}
+        </Text>
+        <Text style={[styles.statusText, modoEscuro && styles.darkText]}>
+          • Bluetooth: Indisponível
+        </Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#f8f9fa",
+  },
+  darkContainer: {
+    backgroundColor: "#2c3e50",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 30,
+    color: "#2c3e50",
+  },
+  darkText: {
+    color: "#ecf0f1",
+  },
+  setting: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "white",
+    padding: 20,
+    marginVertical: 5,
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  settingText: {
+    fontSize: 16,
+    color: "#34495e",
+    flex: 1,
+  },
+  disabledText: {
+    color: "#95a5a6",
+  },
+  status: {
+    marginTop: 30,
+    padding: 20,
+    backgroundColor: "white",
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
+  },
+  darkStatus: {
+    backgroundColor: "#34495e",
+  },
+  statusTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 10,
+    color: "#2c3e50",
+  },
+  statusText: {
+    fontSize: 14,
+    color: "#7f8c8d",
+    marginVertical: 2,
+  },
+});
+```
+
+---
+
+## ActivityIndicator
+
+### 📝 **O que é:**
+
+O **ActivityIndicator** é um componente que mostra um spinner/loading para indicar carregamento.
+
+### 🎯 **Para que serve:**
+
+- Indicar que algo está carregando
+- Mostrar progresso de operações
+- Feedback visual durante espera
+- Melhorar experiência do usuário
+
+### 🔧 **Propriedades principais:**
+
+- `animating` - Se deve animar (true/false)
+- `color` - Cor do spinner
+- `size` - Tamanho ('small', 'large', ou número)
+- `hidesWhenStopped` - Oculta quando parado (iOS)
+
+### 💡 **Valores para `size`:**
+
+- `'small'` - Pequeno
+- `'large'` - Grande
+- `número` - Tamanho personalizado (ex: 50)
+
+### 💡 **Exemplos práticos:**
+
+```jsx
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  ActivityIndicator,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from "react-native";
+
+export default function App() {
+  const [carregando, setCarregando] = useState(false);
+  const [progresso, setProgresso] = useState(0);
+  const [carregandoTempo, setCarregandoTempo] = useState(false);
+
+  // Simula carregamento com tempo
+  const iniciarCarregamento = () => {
+    setCarregandoTempo(true);
+    setProgresso(0);
+
+    const interval = setInterval(() => {
+      setProgresso((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setCarregandoTempo(false);
+          return 0;
+        }
+        return prev + 10;
+      });
+    }, 200);
+  };
+
+  const simularCarregamento = () => {
+    setCarregando(true);
+    setTimeout(() => {
+      setCarregando(false);
+    }, 3000);
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      <Text style={styles.title}>Activity Indicators</Text>
+
+      {/* Indicadores básicos */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Tamanhos e Cores</Text>
+
+        <View style={styles.indicatorRow}>
+          <View style={styles.indicatorItem}>
+            <ActivityIndicator size="small" color="#3498db" />
+            <Text style={styles.indicatorLabel}>Small - Azul</Text>
+          </View>
+
+          <View style={styles.indicatorItem}>
+            <ActivityIndicator size="large" color="#e74c3c" />
+            <Text style={styles.indicatorLabel}>Large - Vermelho</Text>
+          </View>
+
+          <View style={styles.indicatorItem}>
+            <ActivityIndicator size={30} color="#2ecc71" />
+            <Text style={styles.indicatorLabel}>Custom - Verde</Text>
+          </View>
+        </View>
+      </View>
+
+      {/* Carregamento controlado */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Carregamento Controlado</Text>
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={simularCarregamento}
+          disabled={carregando}
+        >
+          <Text style={styles.buttonText}>
+            {carregando ? "Carregando..." : "Iniciar Carregamento"}
+          </Text>
+        </TouchableOpacity>
+
+        {carregando && (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color="#9b59b6" />
+            <Text style={styles.loadingText}>Por favor, aguarde...</Text>
+          </View>
+        )}
+      </View>
+
+      {/* Carregamento com progresso */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Progresso Simulado</Text>
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={iniciarCarregamento}
+          disabled={carregandoTempo}
+        >
+          <Text style={styles.buttonText}>Carregar com Progresso</Text>
+        </TouchableOpacity>
+
+        {carregandoTempo && (
+          <View style={styles.progressContainer}>
+            <ActivityIndicator size="large" color="#f39c12" />
+            <Text style={styles.progressText}>Carregando... {progresso}%</Text>
+            <View style={styles.progressBar}>
+              <View style={[styles.progressFill, { width: `${progresso}%` }]} />
+            </View>
+          </View>
+        )}
+      </View>
+
+      {/* Overlay de carregamento */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Diferentes Estilos</Text>
+
+        <View style={styles.styleRow}>
+          {/* Spinner em fundo escuro */}
+          <View style={styles.darkSpinner}>
+            <ActivityIndicator size="large" color="white" />
+            <Text style={styles.darkSpinnerText}>Fundo Escuro</Text>
+          </View>
+
+          {/* Spinner com borda */}
+          <View style={styles.borderedSpinner}>
+            <ActivityIndicator size="large" color="#3498db" />
+            <Text style={styles.borderedSpinnerText}>Com Borda</Text>
+          </View>
+        </View>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#f8f9fa",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 30,
+    color: "#2c3e50",
+  },
+  section: {
+    backgroundColor: "white",
+    padding: 20,
+    marginBottom: 20,
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 15,
+    color: "#34495e",
+    textAlign: "center",
+  },
+  indicatorRow: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+  },
+  indicatorItem: {
+    alignItems: "center",
+  },
+  indicatorLabel: {
+    marginTop: 10,
+    fontSize: 12,
+    color: "#7f8c8d",
+    textAlign: "center",
+  },
+  button: {
+    backgroundColor: "#3498db",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 15,
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  loadingContainer: {
+    alignItems: "center",
+    paddingVertical: 20,
+  },
+  loadingText: {
+    marginTop: 10,
+    fontSize: 16,
+    color: "#7f8c8d",
+  },
+  progressContainer: {
+    alignItems: "center",
+    paddingVertical: 20,
+  },
+  progressText: {
+    marginTop: 10,
+    fontSize: 16,
+    color: "#34495e",
+    fontWeight: "bold",
+  },
+  progressBar: {
+    width: "100%",
+    height: 10,
+    backgroundColor: "#ecf0f1",
+    borderRadius: 5,
+    marginTop: 15,
+    overflow: "hidden",
+  },
+  progressFill: {
+    height: "100%",
+    backgroundColor: "#f39c12",
+    borderRadius: 5,
+  },
+  styleRow: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+  },
+  darkSpinner: {
+    backgroundColor: "#2c3e50",
+    padding: 20,
+    borderRadius: 10,
+    alignItems: "center",
+    width: "45%",
+  },
+  darkSpinnerText: {
+    color: "white",
+    marginTop: 10,
+    fontSize: 12,
+    textAlign: "center",
+  },
+  borderedSpinner: {
+    borderWidth: 2,
+    borderColor: "#3498db",
+    padding: 20,
+    borderRadius: 10,
+    alignItems: "center",
+    width: "45%",
+  },
+  borderedSpinnerText: {
+    color: "#3498db",
+    marginTop: 10,
+    fontSize: 12,
+    textAlign: "center",
+  },
+});
+```
+
+---
+
+## Alert
+
+### 📝 **O que é:**
+
+O **Alert** é uma API para mostrar alertas nativos do sistema operacional.
+
+### 🎯 **Para que serve:**
+
+- Mostrar mensagens importantes
+- Confirmar ações do usuário
+- Exibir erros ou avisos
+- Capturar entrada simples do usuário
+
+### 🔧 **Métodos principais:**
+
+- `Alert.alert()` - Alerta básico
+- `Alert.prompt()` - Alerta com input (iOS apenas)
+
+### 💡 **Parâmetros do Alert.alert():**
+
+1. `title` - Título do alerta
+2. `message` - Mensagem (opcional)
+3. `buttons` - Array de botões (opcional)
+4. `options` - Opções extras (opcional)
+
+### 💡 **Exemplos práticos:**
+
+```jsx
+import React, { useState } from "react";
+import {
+  View,
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+  Alert,
+  ScrollView,
+} from "react-native";
+
+export default function App() {
+  const [ultimaAcao, setUltimaAcao] = useState("Nenhuma");
+
+  // Alerta simples
+  const alertaSimples = () => {
+    Alert.alert("Alerta Simples", "Esta é uma mensagem básica!");
+    setUltimaAcao("Alerta Simples");
+  };
+
+  // Alerta com um botão personalizado
+  const alertaComBotao = () => {
+    Alert.alert("Confirmação", "Você tem certeza?", [
+      {
+        text: "OK",
+        onPress: () => setUltimaAcao("Confirmado"),
+        style: "default",
+      },
+    ]);
+  };
+
+  // Alerta com múltiplos botões
+  const alertaMultiplosBotoes = () => {
+    Alert.alert("Escolha uma Opção", "O que você deseja fazer?", [
+      {
+        text: "Cancelar",
+        onPress: () => setUltimaAcao("Cancelado"),
+        style: "cancel", // Estilo de cancelamento
+      },
+      {
+        text: "Deletar",
+        onPress: () => setUltimaAcao("Deletado"),
+        style: "destructive", // Estilo destrutivo (vermelho no iOS)
+      },
+      {
+        text: "Salvar",
+        onPress: () => setUltimaAcao("Salvo"),
+        style: "default",
+      },
+    ]);
+  };
+
+  // Alerta de confirmação de delete
+  const confirmarDelete = () => {
+    Alert.alert(
+      "⚠️ Atenção",
+      "Esta ação não pode ser desfeita. Deseja realmente excluir?",
+      [
+        {
+          text: "Não",
+          style: "cancel",
+          onPress: () => setUltimaAcao("Delete Cancelado"),
+        },
+        {
+          text: "Sim, Excluir",
+          style: "destructive",
+          onPress: () => {
+            setUltimaAcao("Item Excluído");
+            // Aqui faria a exclusão real
+            Alert.alert("Sucesso", "Item excluído com sucesso!");
+          },
+        },
+      ]
+    );
+  };
+
+  // Alerta com prompt (iOS apenas)
+  const alertaComInput = () => {
+    if (Platform.OS === "ios") {
+      Alert.prompt("Digite seu Nome", "Por favor, insira seu nome:", [
+        {
+          text: "Cancelar",
+          style: "cancel",
+          onPress: () => setUltimaAcao("Input Cancelado"),
+        },
+        {
+          text: "OK",
+          onPress: (texto) => setUltimaAcao(`Nome: ${texto}`),
+        },
+      ]);
+    } else {
+      Alert.alert(
+        "Recurso Indisponível",
+        "Alert.prompt() funciona apenas no iOS"
+      );
+    }
+  };
+
+  // Alerta de erro
+  const alertaErro = () => {
+    Alert.alert("❌ Erro", "Ocorreu um erro inesperado. Tente novamente.", [
+      {
+        text: "Tentar Novamente",
+        onPress: () => setUltimaAcao("Tentativa Repetida"),
+      },
+      {
+        text: "Reportar Bug",
+        onPress: () => setUltimaAcao("Bug Reportado"),
+      },
+    ]);
+  };
+
+  // Alerta de sucesso
+  const alertaSucesso = () => {
+    Alert.alert("✅ Sucesso", "Operação realizada com sucesso!", [
+      {
+        text: "Ótimo!",
+        onPress: () => setUltimaAcao("Sucesso Confirmado"),
+      },
+    ]);
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      <Text style={styles.title}>Exemplos de Alert</Text>
+
+      {/* Status da última ação */}
+      <View style={styles.status}>
+        <Text style={styles.statusText}>Última Ação: {ultimaAcao}</Text>
+      </View>
+
+      {/* Botões de exemplo */}
+      <TouchableOpacity style={styles.button} onPress={alertaSimples}>
+        <Text style={styles.buttonText}>Alerta Simples</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.button} onPress={alertaComBotao}>
+        <Text style={styles.buttonText}>Alerta com Botão</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.button} onPress={alertaMultiplosBotoes}>
+        <Text style={styles.buttonText}>Múltiplos Botões</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={[styles.button, styles.deleteButton]}
+        onPress={confirmarDelete}
+      >
+        <Text style={styles.buttonText}>Confirmar Exclusão</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={[styles.button, styles.inputButton]}
+        onPress={alertaComInput}
+      >
+        <Text style={styles.buttonText}>Alerta com Input (iOS)</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={[styles.button, styles.errorButton]}
+        onPress={alertaErro}
+      >
+        <Text style={styles.buttonText}>Alerta de Erro</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={[styles.button, styles.successButton]}
+        onPress={alertaSucesso}
+      >
+        <Text style={styles.buttonText}>Alerta de Sucesso</Text>
+      </TouchableOpacity>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#f8f9fa",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 30,
+    color: "#2c3e50",
+  },
+  status: {
+    backgroundColor: "#ecf0f1",
+    padding: 15,
+    borderRadius: 8,
+    marginBottom: 20,
+    alignItems: "center",
+  },
+  statusText: {
+    fontSize: 16,
+    color: "#34495e",
+    fontWeight: "600",
+  },
+  button: {
+    backgroundColor: "#3498db",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center",
+    marginVertical: 5,
+  },
+  deleteButton: {
+    backgroundColor: "#e74c3c",
+  },
+  inputButton: {
+    backgroundColor: "#9b59b6",
+  },
+  errorButton: {
+    backgroundColor: "#e67e22",
+  },
+  successButton: {
+    backgroundColor: "#2ecc71",
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+});
+```
+
+---
+
+## SafeAreaView
+
+### 📝 **O que é:**
+
+O **SafeAreaView** é um componente que garante que o conteúdo seja renderizado dentro das áreas seguras do dispositivo.
+
+### 🎯 **Para que serve:**
+
+- Evitar sobreposição com status bar
+- Evitar sobreposição com notch/camera
+- Evitar sobreposição com indicador home
+- Garantir que conteúdo seja sempre visível
+
+### 🔧 **Propriedades principais:**
+
+- `style` - Estilos do container
+- `emulateUnlessSupported` - Emula comportamento em dispositivos antigos
+
+### 💡 **Quando usar:**
+
+- **Sempre** como container principal
+- Especialmente em dispositivos com notch
+- Em telas full-screen
+- Para apps que ocupam toda a tela
+
+### 💡 **Exemplos práticos:**
+
+```jsx
+import React from "react";
+import {
+  SafeAreaView,
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  StatusBar,
+} from "react-native";
+
+export default function App() {
+  return (
+    <>
+      <StatusBar barStyle="light-content" backgroundColor="#2c3e50" />
+      <SafeAreaView style={styles.container}>
+        <ScrollView style={styles.content}>
+          {/* Header */}
+          <View style={styles.header}>
+            <Text style={styles.headerTitle}>Meu App</Text>
+            <Text style={styles.headerSubtitle}>
+              Conteúdo protegido pela Safe Area
+            </Text>
+          </View>
+
+          {/* Explicação */}
+          <View style={styles.explanation}>
+            <Text style={styles.explanationTitle}>🛡️ SafeAreaView em Ação</Text>
+            <Text style={styles.explanationText}>
+              Este conteúdo está protegido e nunca será sobreposto por:
+            </Text>
+            <Text style={styles.bulletPoint}>
+              • Status Bar (barra superior)
+            </Text>
+            <Text style={styles.bulletPoint}>• Notch ou Dynamic Island</Text>
+            <Text style={styles.bulletPoint}>• Home Indicator (iPhone)</Text>
+            <Text style={styles.bulletPoint}>
+              • Barras de navegação do Android
+            </Text>
+          </View>
+
+          {/* Conteúdo de exemplo */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Conteúdo Principal</Text>
+            {Array.from({ length: 20 }, (_, index) => (
+              <View key={index} style={styles.item}>
+                <Text style={styles.itemText}>
+                  Item {index + 1} - Sempre visível
+                </Text>
+              </View>
+            ))}
+          </View>
+
+          {/* Footer fixo */}
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>
+              🎯 Footer sempre acima da área segura
+            </Text>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#2c3e50", // Cor que aparece nas áreas seguras
+  },
+  content: {
+    flex: 1,
+  },
+  header: {
+    backgroundColor: "#3498db",
+    padding: 20,
+    alignItems: "center",
+  },
+  headerTitle: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "white",
+    marginBottom: 5,
+  },
+  headerSubtitle: {
+    fontSize: 16,
+    color: "#ecf0f1",
+    textAlign: "center",
+  },
+  explanation: {
+    backgroundColor: "#ecf0f1",
+    margin: 20,
+    padding: 20,
+    borderRadius: 10,
+  },
+  explanationTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: "#2c3e50",
+    marginBottom: 10,
+    textAlign: "center",
+  },
+  explanationText: {
+    fontSize: 16,
+    color: "#34495e",
+    marginBottom: 15,
+    lineHeight: 22,
+  },
+  bulletPoint: {
+    fontSize: 14,
+    color: "#7f8c8d",
+    marginVertical: 2,
+    marginLeft: 10,
+  },
+  section: {
+    backgroundColor: "white",
+    margin: 20,
+    borderRadius: 10,
+    padding: 20,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#2c3e50",
+    marginBottom: 15,
+    textAlign: "center",
+  },
+  item: {
+    backgroundColor: "#f8f9fa",
+    padding: 15,
+    marginVertical: 3,
+    borderRadius: 5,
+    borderLeftWidth: 4,
+    borderLeftColor: "#3498db",
+  },
+  itemText: {
+    fontSize: 16,
+    color: "#34495e",
+  },
+  footer: {
+    backgroundColor: "#e74c3c",
+    margin: 20,
+    padding: 20,
+    borderRadius: 10,
+    alignItems: "center",
+  },
+  footerText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "bold",
+    textAlign: "center",
+  },
+});
+```
+
+---
+
+## 🎓 Resumo Final
+
+### 📋 **Componentes Essenciais Aprendidos:**
+
+1. **View** - Container básico para layout
+2. **Text** - Exibição de texto com formatação
+3. **Image** - Exibição de imagens locais e remotas
+4. **ScrollView** - Container rolável para conteúdo longo
+5. **TextInput** - Entrada de texto do usuário
+6. **Button** - Botão básico do sistema
+7. **TouchableOpacity** - Botão personalizável com efeito
+8. **Switch** - Interruptor on/off
+9. **ActivityIndicator** - Indicador de carregamento
+10. **Alert** - Alertas nativos do sistema
+11. **SafeAreaView** - Proteção de áreas seguras
+
+### 🔗 **Próximos Passos:**
+
+- Praticar combinações destes componentes
+- Aprender sobre navegação entre telas
+- Estudar gerenciamento de estado
+- Explorar bibliotecas de componentes
+- Criar layouts responsivos
+
+### 💡 **Dica Final:**
+
+Sempre use **SafeAreaView** como container principal e combine estes componentes básicos para criar interfaces incríveis! 🚀
+
+```
+
+```
+
+import { Text, View } from 'react-native';
+
+// Texto simples
+function TextoSimples() {
+return (
+<View>
+<Text>Olá, mundo!</Text>
+</View>
+);
+}
+
+// Texto aninhado com diferentes estilos
+function TextoAninhado() {
+return (
+<View>
+<Text>
+Este é um texto normal e
+<Text> este é aninhado</Text>
+</Text>
+</View>
+);
+}
+
+// Texto multilinha
+function TextoMultilinha() {
+return (
+<View>
+<Text>
+Esta é uma linha muito longa que vai quebrar automaticamente
+quando exceder a largura do container
+</Text>
+</View>
+);
+}
+
+// Texto com propriedades especiais
+function TextoEspecial() {
+return (
+<View>
+<Text numberOfLines={1}>
+Este texto será limitado a apenas duas linhas, mesmo que seja muito longo
+</Text>
+</View>
+);
+}
+
+````
+
+---
+
+## Image
+
+O **Image** é usado para exibir imagens locais ou remotas.
+
+### O que faz:
+- Exibe imagens locais e remotas
+- Redimensionamento automático
+- Diferentes modos de redimensionamento
+- Suporte a cache
+- Eventos de carregamento
+
+### Exemplos de uso:
+
+```jsx
+import React from 'react';
+import { Image, View } from 'react-native';
+
+// Imagem local
+function ImagemLocal() {
+  return (
+    <View>
+      <Image source={require('./assets/logo.png')} />
+    </View>
+  );
+}
+
+// Imagem remota
+function ImagemRemota() {
+  return (
+    <View>
+      <Image
+        source={{uri: 'https://example.com/imagem.jpg'}}
+      />
+    </View>
+  );
+}
+
+// Imagem com dimensões específicas
+function ImagemComDimensoes() {
+  return (
+    <View>
+      <Image
+        source={{uri: 'https://example.com/imagem.jpg'}}
+        style={{width: 200, height: 200}}
+      />
+    </View>
+  );
+}
+
+// Imagem com diferentes modos de redimensionamento
+function ImagemModos() {
+  return (
+    <View>
+      <Image
+        source={{uri: 'https://placehold.co/600x400'}}
+        resizeMode="cover"
+      />
+      <Image
+        source={{uri: 'https://example.com/imagem.jpg'}}
+        resizeMode="contain"
+      />
+      <Image
+        source={{uri: 'https://example.com/imagem.jpg'}}
+        resizeMode="stretch"
+      />
+    </View>
+  );
+}
+````
+
+---
+
+## ScrollView
+
+O **ScrollView** é um container rolável que permite scroll quando o conteúdo excede o tamanho da tela.
+
+### O que faz:
+
+- Permite scroll vertical e horizontal
+- Scroll em ambas as direções
+- Zoom in/out
+- Paginação
+- Indicadores de scroll
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { ScrollView, Text, View } from "react-native";
+
+// ScrollView vertical simples
+function ScrollVertical() {
+  return (
+    <ScrollView>
+      <Text>Item 1</Text>
+      <Text>Item 2</Text>
+      <Text>Item 3</Text>
+      <Text>Item 4</Text>
+      <Text>Item 5</Text>
+    </ScrollView>
+  );
+}
+
+// ScrollView horizontal
+function ScrollHorizontal() {
+  return (
+    <ScrollView horizontal={true}>
+      <View>
+        <Text>Item A</Text>
+      </View>
+      <View>
+        <Text>Item B</Text>
+      </View>
+      <View>
+        <Text>Item C</Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+// ScrollView com paginação
+function ScrollPaginado() {
+  return (
+    <ScrollView pagingEnabled={true} horizontal={true}>
+      <View>
+        <Text>Página 1</Text>
+      </View>
+      <View>
+        <Text>Página 2</Text>
+      </View>
+      <View>
+        <Text>Página 3</Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+// ScrollView aninhado
+function ScrollAninhado() {
+  return (
+    <ScrollView>
+      <Text>Cabeçalho</Text>
+      <ScrollView horizontal={true}>
+        <Text>Item horizontal 1</Text>
+        <Text>Item horizontal 2</Text>
+        <Text>Item horizontal 3</Text>
+      </ScrollView>
+      <Text>Rodapé</Text>
+    </ScrollView>
+  );
+}
+```
+
+---
+
+## FlatList
+
+O **FlatList** é uma lista otimizada para renderizar grandes quantidades de dados com performance.
+
+### O que faz:
+
+- Renderização otimizada de listas
+- Lazy loading (carregamento sob demanda)
+- Pull-to-refresh
+- Scroll infinito
+- Headers e footers
+- Separadores entre itens
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { FlatList, Text, View } from "react-native";
+
+// FlatList básica
+function ListaBasica() {
+  const dados = [
+    { id: "1", nome: "João" },
+    { id: "2", nome: "Maria" },
+    { id: "3", nome: "Pedro" },
+  ];
+
+  const renderItem = ({ item }) => (
+    <View>
+      <Text>{item.nome}</Text>
+    </View>
+  );
+
+  return (
+    <FlatList
+      data={dados}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id}
+    />
+  );
+}
+
+// FlatList com separador
+function ListaComSeparador() {
+  const dados = [
+    { id: "1", nome: "João" },
+    { id: "2", nome: "Maria" },
+    { id: "3", nome: "Pedro" },
+  ];
+
+  const renderItem = ({ item }) => (
+    <View>
+      <Text>{item.nome}</Text>
+    </View>
+  );
+
+  const renderSeparator = () => <View />;
+
+  return (
+    <FlatList
+      data={dados}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id}
+      ItemSeparatorComponent={renderSeparator}
+    />
+  );
+}
+
+// FlatList horizontal
+function ListaHorizontal() {
+  const dados = [
+    { id: "1", nome: "Item 1" },
+    { id: "2", nome: "Item 2" },
+    { id: "3", nome: "Item 3" },
+  ];
+
+  const renderItem = ({ item }) => (
+    <View>
+      <Text>{item.nome}</Text>
+    </View>
+  );
+
+  return (
+    <FlatList
+      data={dados}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id}
+      horizontal={true}
+    />
+  );
+}
+
+// FlatList com header e footer
+function ListaCompleta() {
+  const dados = [
+    { id: "1", nome: "João" },
+    { id: "2", nome: "Maria" },
+    { id: "3", nome: "Pedro" },
+  ];
+
+  const renderItem = ({ item }) => (
+    <View>
+      <Text>{item.nome}</Text>
+    </View>
+  );
+
+  const renderHeader = () => (
+    <View>
+      <Text>CABEÇALHO DA LISTA</Text>
+    </View>
+  );
+
+  const renderFooter = () => (
+    <View>
+      <Text>RODAPÉ DA LISTA</Text>
+    </View>
+  );
+
+  return (
+    <FlatList
+      data={dados}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id}
+      ListHeaderComponent={renderHeader}
+      ListFooterComponent={renderFooter}
+    />
+  );
+}
+```
+
+---
+
+## SectionList
+
+O **SectionList** é uma lista otimizada que organiza dados em seções com cabeçalhos.
+
+### O que faz:
+
+- Lista com seções organizadas
+- Cabeçalhos fixos ou roláveis
+- Performance otimizada
+- Índice de seções
+- Suporte a diferentes tipos de dados por seção
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { SectionList, Text, View } from "react-native";
+
+// SectionList básica
+function ListaSeccoes() {
+  const dados = [
+    {
+      title: "Frutas",
+      data: ["Maçã", "Banana", "Laranja"],
+    },
+    {
+      title: "Vegetais",
+      data: ["Cenoura", "Brócolis", "Espinafre"],
+    },
+  ];
+
+  const renderItem = ({ item }) => (
+    <View>
+      <Text>{item}</Text>
+    </View>
+  );
+
+  const renderSectionHeader = ({ section: { title } }) => (
+    <View>
+      <Text>{title}</Text>
+    </View>
+  );
+
+  return (
+    <SectionList
+      sections={dados}
+      keyExtractor={(item, index) => item + index}
+      renderItem={renderItem}
+      renderSectionHeader={renderSectionHeader}
+    />
+  );
+}
+
+// SectionList com objetos complexos
+function ListaSeccoesCompleta() {
+  const dados = [
+    {
+      title: "Amigos",
+      data: [
+        { id: 1, nome: "João", idade: 25 },
+        { id: 2, nome: "Maria", idade: 30 },
+      ],
+    },
+    {
+      title: "Família",
+      data: [
+        { id: 3, nome: "Pai", idade: 55 },
+        { id: 4, nome: "Mãe", idade: 50 },
+      ],
+    },
+  ];
+
+  const renderItem = ({ item }) => (
+    <View>
+      <Text>
+        {item.nome} - {item.idade} anos
+      </Text>
+    </View>
+  );
+
+  const renderSectionHeader = ({ section: { title } }) => (
+    <View>
+      <Text>{title}</Text>
+    </View>
+  );
+
+  return (
+    <SectionList
+      sections={dados}
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={renderItem}
+      renderSectionHeader={renderSectionHeader}
+    />
+  );
+}
+```
+
+---
+
+## TextInput
+
+O **TextInput** é usado para entrada de texto pelo usuário.
+
+### O que faz:
+
+- Entrada de texto
+- Diferentes tipos de teclado
+- Validação em tempo real
+- Placeholder
+- Multiline
+- Máscara de texto
+
+### Exemplos de uso:
+
+```jsx
+import React, { useState } from "react";
+import { TextInput, View, Text } from "react-native";
+
+// TextInput básico
+function EntradaTexto() {
+  const [texto, setTexto] = useState("");
+
+  return (
+    <View>
+      <TextInput
+        value={texto}
+        onChangeText={setTexto}
+        placeholder="Digite algo..."
+      />
+    </View>
+  );
+}
+
+// TextInput com diferentes tipos
+function EntradaTipos() {
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [numero, setNumero] = useState("");
+
+  return (
+    <View>
+      <TextInput
+        value={email}
+        onChangeText={setEmail}
+        placeholder="Email"
+        keyboardType="email-address"
+      />
+      <TextInput
+        value={senha}
+        onChangeText={setSenha}
+        placeholder="Senha"
+        secureTextEntry={true}
+      />
+      <TextInput
+        value={numero}
+        onChangeText={setNumero}
+        placeholder="Número"
+        keyboardType="numeric"
+      />
+    </View>
+  );
+}
+
+// TextInput multilinha
+function EntradaMultilinha() {
+  const [comentario, setComentario] = useState("");
+
+  return (
+    <View>
+      <TextInput
+        value={comentario}
+        onChangeText={setComentario}
+        placeholder="Escreva seu comentário..."
+        multiline={true}
+        numberOfLines={4}
+      />
+    </View>
+  );
+}
+
+// TextInput com validação
+function EntradaValidacao() {
+  const [nome, setNome] = useState("");
+  const [erro, setErro] = useState("");
+
+  const validarNome = (texto) => {
+    setNome(texto);
+    if (texto.length < 2) {
+      setErro("Nome deve ter pelo menos 2 caracteres");
+    } else {
+      setErro("");
+    }
+  };
+
+  return (
+    <View>
+      <TextInput
+        value={nome}
+        onChangeText={validarNome}
+        placeholder="Nome completo"
+      />
+      {erro ? <Text>{erro}</Text> : null}
+    </View>
+  );
+}
+```
+
+---
+
+## Button
+
+O **Button** é um componente básico para ações do usuário.
+
+### O que faz:
+
+- Botão simples com título
+- Ação ao pressionar
+- Estados habilitado/desabilitado
+- Cor customizável (limitada)
+
+### Exemplos de uso:
+
+```jsx
+import React from 'react';
+import { Button, View, Alert } from 'react-native';
+
+// Botão básico
+function BotaoBasico() {
+  const aoClicar = () => {
+    Alert.alert('Botão clicado!');
+  };
+
+  return (
+    <View>
+      <Button
+        title="Clique aqui"
+        onPress={aoClicar}
+      />
+    </View>
+  );
+}
+
+// Botão com cor
+function BotaoColorido() {
+  return (
+    <View>
+      <Button
+        title="Botão Azul"
+        color="blue"
+        onPress={() => Alert.alert('Azul!')}
+      />
+    </View>
+  );
+}
+
+// Botão desabilitado
+function BotaoDesabilitado() {
+  return (
+    <View>
+      <Button
+        title="Desabilitado"
+        disabled={true}
+        onPress={() => {}}
+      />
+    </View>
+  );
+}
+
+// Múltiplos botões
+function MultiplosBot ões() {
+  return (
+    <View>
+      <Button
+        title="Salvar"
+        onPress={() => Alert.alert('Salvo!')}
+      />
+      <Button
+        title="Cancelar"
+        color="red"
+        onPress={() => Alert.alert('Cancelado!')}
+      />
+    </View>
+  );
+}
+```
+
+---
+
+## TouchableOpacity
+
+O **TouchableOpacity** é um wrapper que responde a toques com feedback de opacidade.
+
+### O que faz:
+
+- Responde a toques
+- Feedback visual com opacidade
+- Pode conter qualquer componente
+- Controle sobre a opacidade do feedback
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { TouchableOpacity, Text, View, Alert } from "react-native";
+
+// TouchableOpacity básico
+function ToqueOpacidade() {
+  return (
+    <View>
+      <TouchableOpacity onPress={() => Alert.alert("Tocado!")}>
+        <Text>Toque aqui</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+// TouchableOpacity com opacidade customizada
+function ToqueOpacidadeCustom() {
+  return (
+    <View>
+      <TouchableOpacity
+        activeOpacity={0.3}
+        onPress={() => Alert.alert("Opacidade baixa!")}
+      >
+        <Text>Opacidade 0.3</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+// TouchableOpacity como botão personalizado
+function BotaoPersonalizado() {
+  return (
+    <View>
+      <TouchableOpacity onPress={() => Alert.alert("Botão personalizado!")}>
+        <View>
+          <Text>🎉 Botão Especial</Text>
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+// TouchableOpacity desabilitado
+function ToqueDesabilitado() {
+  return (
+    <View>
+      <TouchableOpacity
+        disabled={true}
+        onPress={() => Alert.alert("Não deveria funcionar")}
+      >
+        <Text>Botão Desabilitado</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+```
+
+---
+
+## TouchableHighlight
+
+O **TouchableHighlight** é similar ao TouchableOpacity, mas muda a cor de fundo ao ser pressionado.
+
+### O que faz:
+
+- Responde a toques
+- Feedback visual com mudança de cor
+- Deve ter apenas um filho
+- Controle sobre a cor do highlight
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { TouchableHighlight, Text, View, Alert } from "react-native";
+
+// TouchableHighlight básico
+function ToqueDestaque() {
+  return (
+    <View>
+      <TouchableHighlight onPress={() => Alert.alert("Destacado!")}>
+        <Text>Toque para destacar</Text>
+      </TouchableHighlight>
+    </View>
+  );
+}
+
+// TouchableHighlight com cor personalizada
+function ToqueDestaqueColorido() {
+  return (
+    <View>
+      <TouchableHighlight
+        underlayColor="yellow"
+        onPress={() => Alert.alert("Amarelo!")}
+      >
+        <Text>Destaque Amarelo</Text>
+      </TouchableHighlight>
+    </View>
+  );
+}
+
+// TouchableHighlight em lista
+function ListaDestaque() {
+  const itens = ["Item 1", "Item 2", "Item 3"];
+
+  return (
+    <View>
+      {itens.map((item, index) => (
+        <TouchableHighlight
+          key={index}
+          underlayColor="#ddd"
+          onPress={() => Alert.alert(`Clicou em ${item}`)}
+        >
+          <Text>{item}</Text>
+        </TouchableHighlight>
+      ))}
+    </View>
+  );
+}
+```
+
+---
+
+## TouchableWithoutFeedback
+
+O **TouchableWithoutFeedback** responde a toques sem fornecer feedback visual.
+
+### O que faz:
+
+- Responde a toques
+- Sem feedback visual
+- Útil para áreas invisíveis clicáveis
+- Deve ter apenas um filho
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { TouchableWithoutFeedback, Text, View, Alert } from "react-native";
+
+// TouchableWithoutFeedback básico
+function ToqueSemFeedback() {
+  return (
+    <TouchableWithoutFeedback
+      onPress={() => Alert.alert("Toque sem feedback!")}
+    >
+      <View>
+        <Text>Toque aqui (sem feedback)</Text>
+      </View>
+    </TouchableWithoutFeedback>
+  );
+}
+
+// Fechar teclado ao tocar fora
+function FecharTeclado() {
+  return (
+    <TouchableWithoutFeedback
+      onPress={() => {
+        // Keyboard.dismiss(); // Importar Keyboard do react-native
+      }}
+    >
+      <View>
+        <Text>Toque para fechar teclado</Text>
+      </View>
+    </TouchableWithoutFeedback>
+  );
+}
+
+// Área invisível clicável
+function AreaInvisivel() {
+  return (
+    <View>
+      <Text>Conteúdo visível</Text>
+      <TouchableWithoutFeedback onPress={() => Alert.alert("Área invisível!")}>
+        <View>{/* Área transparente clicável */}</View>
+      </TouchableWithoutFeedback>
+    </View>
+  );
+}
+```
+
+---
+
+## Pressable
+
+O **Pressable** é um componente moderno que detecta diferentes estágios de interação por toque.
+
+### O que faz:
+
+- Detecta pressão, liberação, entrada e saída
+- Feedback visual customizável
+- Acessibilidade aprimorada
+- HitSlop para aumentar área de toque
+- Substituto moderno para Touchable\*
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { Pressable, Text, View } from "react-native";
+
+// Pressable básico
+function PressavelBasico() {
+  return (
+    <Pressable onPress={() => console.log("Pressionado")}>
+      <Text>Pressione aqui</Text>
+    </Pressable>
+  );
+}
+
+// Pressable com diferentes estados
+function PressavelEstados() {
+  return (
+    <Pressable
+      onPressIn={() => console.log("Pressionando")}
+      onPressOut={() => console.log("Liberando")}
+      onPress={() => console.log("Pressionado")}
+      onLongPress={() => console.log("Pressão longa")}
+    >
+      <Text>Botão com estados</Text>
+    </Pressable>
+  );
+}
+
+// Pressable com estilo dinâmico
+function PressavelDinamico() {
+  return (
+    <Pressable
+      style={({ pressed }) => [
+        {
+          backgroundColor: pressed ? "lightblue" : "blue",
+        },
+      ]}
+      onPress={() => console.log("Pressed")}
+    >
+      <Text>Muda cor ao pressionar</Text>
+    </Pressable>
+  );
+}
+
+// Pressable com HitSlop
+function PressavelHitSlop() {
+  return (
+    <Pressable hitSlop={20} onPress={() => console.log("HitSlop aumentado")}>
+      <Text>Área de toque aumentada</Text>
+    </Pressable>
+  );
+}
+```
+
+---
+
+## Switch
+
+O **Switch** é um controle para valores booleanos (ligado/desligado).
+
+### O que faz:
+
+- Controle on/off
+- Valor booleano
+- Cores customizáveis
+- Funciona como checkbox
+
+### Exemplos de uso:
+
+```jsx
+import React, { useState } from "react";
+import { Switch, View, Text } from "react-native";
+
+// Switch básico
+function InterruptorBasico() {
+  const [ligado, setLigado] = useState(false);
+
+  return (
+    <View>
+      <Text>Wi-Fi: {ligado ? "Ligado" : "Desligado"}</Text>
+      <Switch value={ligado} onValueChange={setLigado} />
+    </View>
+  );
+}
+
+// Switch com cores personalizadas
+function InterruptorColorido() {
+  const [ativo, setAtivo] = useState(false);
+
+  return (
+    <View>
+      <Text>Modo escuro</Text>
+      <Switch
+        value={ativo}
+        onValueChange={setAtivo}
+        trackColor={{ false: "#767577", true: "#81b0ff" }}
+        thumbColor={ativo ? "#f5dd4b" : "#f4f3f4"}
+      />
+    </View>
+  );
+}
+
+// Múltiplos switches
+function MultiplosInterruptores() {
+  const [wifi, setWifi] = useState(false);
+  const [bluetooth, setBluetooth] = useState(true);
+  const [gps, setGps] = useState(false);
+
+  return (
+    <View>
+      <View>
+        <Text>Wi-Fi</Text>
+        <Switch value={wifi} onValueChange={setWifi} />
+      </View>
+      <View>
+        <Text>Bluetooth</Text>
+        <Switch value={bluetooth} onValueChange={setBluetooth} />
+      </View>
+      <View>
+        <Text>GPS</Text>
+        <Switch value={gps} onValueChange={setGps} />
+      </View>
+    </View>
+  );
+}
+```
+
+---
+
+## Slider
+
+O **Slider** é um controle deslizante para seleção de valores em um intervalo.
+
+### O que faz:
+
+- Seleção de valor em intervalo
+- Valores mínimo e máximo
+- Incremento/step customizável
+- Cores e tamanhos personalizáveis
+
+### Exemplos de uso:
+
+```jsx
+import React, { useState } from "react";
+import { View, Text } from "react-native";
+import Slider from "@react-native-community/slider";
+
+// Slider básico
+function DeslizanteBasico() {
+  const [valor, setValor] = useState(50);
+
+  return (
+    <View>
+      <Text>Valor: {valor.toFixed(0)}</Text>
+      <Slider
+        minimumValue={0}
+        maximumValue={100}
+        value={valor}
+        onValueChange={setValor}
+      />
+    </View>
+  );
+}
+
+// Slider com step
+function DeslizanteComStep() {
+  const [volume, setVolume] = useState(5);
+
+  return (
+    <View>
+      <Text>Volume: {volume}</Text>
+      <Slider
+        minimumValue={0}
+        maximumValue={10}
+        step={1}
+        value={volume}
+        onValueChange={setVolume}
+      />
+    </View>
+  );
+}
+
+// Slider com cores personalizadas
+function DeslizanteColorido() {
+  const [temperatura, setTemperatura] = useState(22);
+
+  return (
+    <View>
+      <Text>Temperatura: {temperatura.toFixed(1)}°C</Text>
+      <Slider
+        minimumValue={16}
+        maximumValue={30}
+        value={temperatura}
+        onValueChange={setTemperatura}
+        minimumTrackTintColor="#1fb28a"
+        maximumTrackTintColor="#d3d3d3"
+        thumbStyle={{ backgroundColor: "#1fb28a", width: 20, height: 20 }}
+      />
+    </View>
+  );
+}
+
+// Múltiplos sliders
+function MultiplosSliders() {
+  const [vermelho, setVermelho] = useState(128);
+  const [verde, setVerde] = useState(128);
+  const [azul, setAzul] = useState(128);
+
+  return (
+    <View>
+      <Text>R: {vermelho}</Text>
+      <Slider
+        minimumValue={0}
+        maximumValue={255}
+        step={1}
+        value={vermelho}
+        onValueChange={setVermelho}
+        minimumTrackTintColor="red"
+      />
+
+      <Text>G: {verde}</Text>
+      <Slider
+        minimumValue={0}
+        maximumValue={255}
+        step={1}
+        value={verde}
+        onValueChange={setVerde}
+        minimumTrackTintColor="green"
+      />
+
+      <Text>B: {azul}</Text>
+      <Slider
+        minimumValue={0}
+        maximumValue={255}
+        step={1}
+        value={azul}
+        onValueChange={setAzul}
+        minimumTrackTintColor="blue"
+      />
+    </View>
+  );
+}
+```
+
+---
+
+## ActivityIndicator
+
+O **ActivityIndicator** exibe um indicador de carregamento.
+
+### O que faz:
+
+- Indicador de loading/carregamento
+- Diferentes tamanhos
+- Cores customizáveis
+- Animação automática
+
+### Exemplos de uso:
+
+```jsx
+import React, { useState, useEffect } from "react";
+import { ActivityIndicator, View, Text, Button } from "react-native";
+
+// ActivityIndicator básico
+function IndicadorBasico() {
+  return (
+    <View>
+      <ActivityIndicator />
+      <Text>Carregando...</Text>
+    </View>
+  );
+}
+
+// ActivityIndicator com tamanhos diferentes
+function IndicadorTamanhos() {
+  return (
+    <View>
+      <ActivityIndicator size="small" />
+      <ActivityIndicator size="large" />
+    </View>
+  );
+}
+
+// ActivityIndicator com cor personalizada
+function IndicadorColorido() {
+  return (
+    <View>
+      <ActivityIndicator size="large" color="blue" />
+      <Text>Carregando em azul...</Text>
+    </View>
+  );
+}
+
+// ActivityIndicator condicional
+function IndicadorCondicional() {
+  const [carregando, setCarregando] = useState(false);
+
+  const simularCarregamento = () => {
+    setCarregando(true);
+    setTimeout(() => {
+      setCarregando(false);
+    }, 3000);
+  };
+
+  return (
+    <View>
+      {carregando ? (
+        <ActivityIndicator size="large" color="green" />
+      ) : (
+        <Button title="Iniciar carregamento" onPress={simularCarregamento} />
+      )}
+    </View>
+  );
+}
+
+// Overlay de carregamento
+function OverlayCarregamento() {
+  const [carregando, setCarregando] = useState(false);
+
+  const iniciarCarregamento = () => {
+    setCarregando(true);
+    setTimeout(() => setCarregando(false), 2000);
+  };
+
+  return (
+    <View>
+      <Text>Conteúdo da tela</Text>
+      <Button title="Carregar dados" onPress={iniciarCarregamento} />
+
+      {carregando && (
+        <View>
+          <ActivityIndicator size="large" color="white" />
+          <Text>Processando...</Text>
+        </View>
+      )}
+    </View>
+  );
+}
+```
+
+---
+
+## Alert
+
+O **Alert** exibe alertas e diálogos do sistema.
+
+### O que faz:
+
+- Alertas nativos do sistema
+- Botões personalizáveis
+- Tipos de alerta diferentes
+- Callbacks para ações
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { Alert, View, Button } from "react-native";
+
+// Alert simples
+function AlertaSimples() {
+  const mostrarAlerta = () => {
+    Alert.alert("Título", "Mensagem do alerta");
+  };
+
+  return (
+    <View>
+      <Button title="Alerta Simples" onPress={mostrarAlerta} />
+    </View>
+  );
+}
+
+// Alert com botões personalizados
+function AlertaBotoes() {
+  const mostrarConfirmacao = () => {
+    Alert.alert("Confirmação", "Deseja realmente excluir?", [
+      { text: "Cancelar", style: "cancel" },
+      {
+        text: "Excluir",
+        style: "destructive",
+        onPress: () => console.log("Excluído"),
+      },
+    ]);
+  };
+
+  return (
+    <View>
+      <Button title="Confirmar Exclusão" onPress={mostrarConfirmacao} />
+    </View>
+  );
+}
+
+// Alert com três opções
+function AlertaTresOpcoes() {
+  const mostrarOpcoes = () => {
+    Alert.alert("Salvar alterações?", "Você tem alterações não salvas", [
+      { text: "Cancelar", style: "cancel" },
+      {
+        text: "Não salvar",
+        style: "destructive",
+        onPress: () => console.log("Descartado"),
+      },
+      { text: "Salvar", onPress: () => console.log("Salvo") },
+    ]);
+  };
+
+  return (
+    <View>
+      <Button title="Salvar?" onPress={mostrarOpcoes} />
+    </View>
+  );
+}
+
+// Alert com input (iOS)
+function AlertComInput() {
+  const pedirNome = () => {
+    Alert.prompt("Nome", "Digite seu nome:", (texto) =>
+      console.log("Nome digitado:", texto)
+    );
+  };
+
+  return (
+    <View>
+      <Button title="Pedir Nome" onPress={pedirNome} />
+    </View>
+  );
+}
+```
+
+---
+
+## Modal
+
+O **Modal** apresenta conteúdo sobre a tela atual.
+
+### O que faz:
+
+- Sobreposição de tela
+- Diferentes tipos de apresentação
+- Controle de visibilidade
+- Animações de entrada/saída
+
+### Exemplos de uso:
+
+```jsx
+import React, { useState } from "react";
+import { Modal, View, Text, Button } from "react-native";
+
+// Modal básico
+function ModalBasico() {
+  const [visivel, setVisivel] = useState(false);
+
+  return (
+    <View>
+      <Button title="Abrir Modal" onPress={() => setVisivel(true)} />
+
+      <Modal visible={visivel} onRequestClose={() => setVisivel(false)}>
+        <View>
+          <Text>Conteúdo do Modal</Text>
+          <Button title="Fechar" onPress={() => setVisivel(false)} />
+        </View>
+      </Modal>
+    </View>
+  );
+}
+
+// Modal com animação
+function ModalAnimado() {
+  const [visivel, setVisivel] = useState(false);
+
+  return (
+    <View>
+      <Button title="Modal Animado" onPress={() => setVisivel(true)} />
+
+      <Modal
+        visible={visivel}
+        animationType="slide"
+        onRequestClose={() => setVisivel(false)}
+      >
+        <View>
+          <Text>Modal com animação slide</Text>
+          <Button title="Fechar" onPress={() => setVisivel(false)} />
+        </View>
+      </Modal>
+    </View>
+  );
+}
+
+// Modal transparente
+function ModalTransparente() {
+  const [visivel, setVisivel] = useState(false);
+
+  return (
+    <View>
+      <Button title="Modal Transparente" onPress={() => setVisivel(true)} />
+
+      <Modal
+        visible={visivel}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setVisivel(false)}
+      >
+        <View>
+          <View>
+            <Text>Modal transparente</Text>
+            <Button title="Fechar" onPress={() => setVisivel(false)} />
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+}
+
+// Modal de confirmação
+function ModalConfirmacao() {
+  const [visivel, setVisivel] = useState(false);
+
+  const confirmar = () => {
+    console.log("Confirmado!");
+    setVisivel(false);
+  };
+
+  return (
+    <View>
+      <Button title="Confirmar Ação" onPress={() => setVisivel(true)} />
+
+      <Modal
+        visible={visivel}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setVisivel(false)}
+      >
+        <View>
+          <View>
+            <Text>Confirmar esta ação?</Text>
+            <View>
+              <Button title="Cancelar" onPress={() => setVisivel(false)} />
+              <Button title="Confirmar" onPress={confirmar} />
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+}
+```
+
+---
+
+## RefreshControl
+
+O **RefreshControl** adiciona funcionalidade pull-to-refresh em ScrollView e listas.
+
+### O que faz:
+
+- Pull-to-refresh em listas
+- Indicador de atualização
+- Callback para atualização
+- Cores personalizáveis
+
+### Exemplos de uso:
+
+```jsx
+import React, { useState, useCallback } from "react";
+import { RefreshControl, ScrollView, Text, View } from "react-native";
+
+// RefreshControl básico
+function AtualizacaoBasica() {
+  const [atualizando, setAtualizando] = useState(false);
+  const [dados, setDados] = useState(["Item 1", "Item 2", "Item 3"]);
+
+  const aoAtualizar = useCallback(() => {
+    setAtualizando(true);
+
+    // Simular carregamento
+    setTimeout(() => {
+      setDados((prev) => [...prev, `Item ${prev.length + 1}`]);
+      setAtualizando(false);
+    }, 2000);
+  }, []);
+
+  return (
+    <ScrollView
+      refreshControl={
+        <RefreshControl refreshing={atualizando} onRefresh={aoAtualizar} />
+      }
+    >
+      {dados.map((item, index) => (
+        <Text key={index}>{item}</Text>
+      ))}
+    </ScrollView>
+  );
+}
+
+// RefreshControl colorido
+function AtualizacaoColorida() {
+  const [atualizando, setAtualizando] = useState(false);
+
+  const aoAtualizar = () => {
+    setAtualizando(true);
+    setTimeout(() => setAtualizando(false), 1500);
+  };
+
+  return (
+    <ScrollView
+      refreshControl={
+        <RefreshControl
+          refreshing={atualizando}
+          onRefresh={aoAtualizar}
+          colors={["red", "green", "blue"]} // Android
+          tintColor="red" // iOS
+        />
+      }
+    >
+      <Text>Puxe para atualizar com cores</Text>
+    </ScrollView>
+  );
+}
+
+// RefreshControl com FlatList
+function ListaComAtualizacao() {
+  const [atualizando, setAtualizando] = useState(false);
+  const [dados, setDados] = useState([
+    { id: 1, nome: "João" },
+    { id: 2, nome: "Maria" },
+  ]);
+
+  const aoAtualizar = () => {
+    setAtualizando(true);
+    setTimeout(() => {
+      setDados((prev) => [
+        ...prev,
+        { id: prev.length + 1, nome: `Usuário ${prev.length + 1}` },
+      ]);
+      setAtualizando(false);
+    }, 2000);
+  };
+
+  return (
+    <FlatList
+      data={dados}
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={({ item }) => <Text>{item.nome}</Text>}
+      refreshControl={
+        <RefreshControl refreshing={atualizando} onRefresh={aoAtualizar} />
+      }
+    />
+  );
+}
+```
+
+---
+
+## StatusBar
+
+O **StatusBar** controla a aparência da barra de status do dispositivo.
+
+### O que faz:
+
+- Controla cor da barra de status
+- Ocultar/mostrar barra de status
+- Estilo do conteúdo (claro/escuro)
+- Animações de transição
+
+### Exemplos de uso:
+
+```jsx
+import React, { useState } from "react";
+import { StatusBar, View, Button, Text } from "react-native";
+
+// StatusBar básica
+function BarraStatusBasica() {
+  return (
+    <View>
+      <StatusBar barStyle="dark-content" />
+      <Text>Barra de status escura</Text>
+    </View>
+  );
+}
+
+// StatusBar com cor de fundo
+function BarraStatusColorida() {
+  return (
+    <View>
+      <StatusBar backgroundColor="blue" barStyle="light-content" />
+      <Text>Barra azul com texto claro</Text>
+    </View>
+  );
+}
+
+// StatusBar dinâmica
+function BarraStatusDinamica() {
+  const [estilo, setEstilo] = useState("dark-content");
+
+  const alternarEstilo = () => {
+    setEstilo((prev) =>
+      prev === "dark-content" ? "light-content" : "dark-content"
+    );
+  };
+
+  return (
+    <View>
+      <StatusBar barStyle={estilo} />
+      <Text>Estilo atual: {estilo}</Text>
+      <Button title="Alternar estilo" onPress={alternarEstilo} />
+    </View>
+  );
+}
+
+// StatusBar oculta
+function BarraStatusOculta() {
+  const [oculta, setOculta] = useState(false);
+
+  return (
+    <View>
+      <StatusBar hidden={oculta} />
+      <Text>Barra {oculta ? "oculta" : "visível"}</Text>
+      <Button
+        title={oculta ? "Mostrar" : "Ocultar"}
+        onPress={() => setOculta(!oculta)}
+      />
+    </View>
+  );
+}
+```
+
+---
+
+## SafeAreaView
+
+O **SafeAreaView** renderiza conteúdo dentro da área segura do dispositivo.
+
+### O que faz:
+
+- Evita notch, ilhas dinâmicas, barras
+- Área segura automática
+- Diferentes comportamentos por plataforma
+- Essencial para iPhone X+
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { SafeAreaView, Text, View } from "react-native";
+
+// SafeAreaView básico
+function AreaSeguraBasica() {
+  return (
+    <SafeAreaView>
+      <Text>Conteúdo na área segura</Text>
+    </SafeAreaView>
+  );
+}
+
+// SafeAreaView com conteúdo completo
+function AreaSeguraCompleta() {
+  return (
+    <SafeAreaView>
+      <View>
+        <Text>Cabeçalho</Text>
+      </View>
+      <View>
+        <Text>Conteúdo principal</Text>
+      </View>
+      <View>
+        <Text>Rodapé</Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+// SafeAreaView aninhada
+function AreaSeguraAninhada() {
+  return (
+    <View>
+      <SafeAreaView>
+        <Text>Topo seguro</Text>
+      </SafeAreaView>
+
+      <View>
+        <Text>Conteúdo do meio</Text>
+      </View>
+
+      <SafeAreaView>
+        <Text>Bottom seguro</Text>
+      </SafeAreaView>
+    </View>
+  );
+}
+
+// SafeAreaView com cores
+function AreaSeguraColorida() {
+  return (
+    <SafeAreaView>
+      <View>
+        <Text>App com área segura colorida</Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+```
+
+---
+
+## KeyboardAvoidingView
+
+O **KeyboardAvoidingView** automaticamente ajusta sua altura ou posição para evitar que o teclado cubra o conteúdo.
+
+### O que faz:
+
+- Evita sobreposição do teclado
+- Diferentes comportamentos (padding, height, position)
+- Ajuste automático
+- Essencial para formulários
+
+### Exemplos de uso:
+
+```jsx
+import React, { useState } from "react";
+import {
+  KeyboardAvoidingView,
+  TextInput,
+  View,
+  Text,
+  Platform,
+} from "react-native";
+
+// KeyboardAvoidingView básico
+function EvitarTecladoBasico() {
+  const [texto, setTexto] = useState("");
+
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <View>
+        <Text>Formulário</Text>
+        <TextInput
+          value={texto}
+          onChangeText={setTexto}
+          placeholder="Digite algo..."
+        />
+      </View>
+    </KeyboardAvoidingView>
+  );
+}
+
+// Formulário completo
+function FormularioCompleto() {
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <View>
+        <Text>Cadastro</Text>
+
+        <TextInput value={nome} onChangeText={setNome} placeholder="Nome" />
+
+        <TextInput
+          value={email}
+          onChangeText={setEmail}
+          placeholder="Email"
+          keyboardType="email-address"
+        />
+
+        <TextInput
+          value={senha}
+          onChangeText={setSenha}
+          placeholder="Senha"
+          secureTextEntry
+        />
+      </View>
+    </KeyboardAvoidingView>
+  );
+}
+
+// KeyboardAvoidingView com ScrollView
+function FormularioRolavel() {
+  const [campos, setCampos] = useState(["", "", "", "", ""]);
+
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <ScrollView>
+        {campos.map((campo, index) => (
+          <TextInput
+            key={index}
+            value={campo}
+            onChangeText={(texto) => {
+              const novosCampos = [...campos];
+              novosCampos[index] = texto;
+              setCampos(novosCampos);
+            }}
+            placeholder={`Campo ${index + 1}`}
+          />
+        ))}
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+```
+
+---
+
+## VirtualizedList
+
+O **VirtualizedList** é a base para FlatList e SectionList, oferecendo renderização virtualizada personalizada.
+
+### O que faz:
+
+- Renderização virtualizada customizada
+- Base para FlatList e SectionList
+- Controle total sobre renderização
+- Performance para listas muito grandes
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { VirtualizedList, Text, View } from "react-native";
+
+// VirtualizedList básica
+function ListaVirtualizada() {
+  const dados = Array.from({ length: 1000 }, (_, i) => ({
+    id: i,
+    title: `Item ${i + 1}`,
+  }));
+
+  const getItem = (data, index) => data[index];
+  const getItemCount = (data) => data.length;
+
+  const renderItem = ({ item }) => (
+    <View>
+      <Text>{item.title}</Text>
+    </View>
+  );
+
+  return (
+    <VirtualizedList
+      data={dados}
+      initialNumToRender={10}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id.toString()}
+      getItemCount={getItemCount}
+      getItem={getItem}
+    />
+  );
+}
+
+// VirtualizedList com alturas diferentes
+function ListaAlturasVariadas() {
+  const dados = Array.from({ length: 100 }, (_, i) => ({
+    id: i,
+    title: `Item ${i + 1}`,
+    height: 50 + (i % 3) * 30,
+  }));
+
+  const getItem = (data, index) => data[index];
+  const getItemCount = (data) => data.length;
+  const getItemLayout = (data, index) => ({
+    length: data[index].height,
+    offset: data.slice(0, index).reduce((acc, item) => acc + item.height, 0),
+    index,
+  });
+
+  const renderItem = ({ item }) => (
+    <View style={{ height: item.height }}>
+      <Text>{item.title}</Text>
+    </View>
+  );
+
+  return (
+    <VirtualizedList
+      data={dados}
+      initialNumToRender={5}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id.toString()}
+      getItemCount={getItemCount}
+      getItem={getItem}
+      getItemLayout={getItemLayout}
+    />
+  );
+}
+```
+
+---
+
+## ImageBackground
+
+O **ImageBackground** renderiza uma imagem como fundo com a possibilidade de adicionar conteúdo sobre ela.
+
+### O que faz:
+
+- Imagem como plano de fundo
+- Conteúdo sobreposto
+- Todos os props de Image
+- Diferentes modos de redimensionamento
+
+### Exemplos de uso:
+
+```jsx
+import React from "react";
+import { ImageBackground, Text, View } from "react-native";
+
+// ImageBackground básico
+function FundoImagemBasico() {
+  return (
+    <ImageBackground source={{ uri: "https://example.com/background.jpg" }}>
+      <Text>Texto sobre a imagem</Text>
+    </ImageBackground>
+  );
+}
+
+// ImageBackground local
+function FundoImagemLocal() {
+  return (
+    <ImageBackground source={require("./assets/background.png")}>
+      <View>
+        <Text>Conteúdo sobre fundo local</Text>
+      </View>
+    </ImageBackground>
+  );
+}
+
+// ImageBackground com modo de redimensionamento
+function FundoImagemRedimensionado() {
+  return (
+    <ImageBackground
+      source={{ uri: "https://example.com/pattern.jpg" }}
+      resizeMode="repeat"
+    >
+      <View>
+        <Text>Fundo com padrão repetido</Text>
+      </View>
+    </ImageBackground>
+  );
+}
+
+// ImageBackground complexo
+function FundoImagemComplexo() {
+  return (
+    <ImageBackground
+      source={{ uri: "https://example.com/hero.jpg" }}
+      resizeMode="cover"
+    >
+      <View>
+        <View>
+          <Text>Título Principal</Text>
+          <Text>Subtítulo da seção</Text>
+        </View>
+
+        <View>
+          <Text>Conteúdo adicional</Text>
+        </View>
+      </View>
+    </ImageBackground>
+  );
+}
+```
+
+---
+
+## 🎯 Resumo dos Componentes
+
+### Containers:
+
+- **View**: Container básico
+- **ScrollView**: Container rolável
+- **SafeAreaView**: Área segura do dispositivo
+- **KeyboardAvoidingView**: Evita sobreposição do teclado
+
+### Texto e Entrada:
+
+- **Text**: Exibição de texto
+- **TextInput**: Entrada de texto
+
+### Listas:
+
+- **FlatList**: Lista otimizada
+- **SectionList**: Lista com seções
+- **VirtualizedList**: Lista virtualizada customizada
+
+### Imagens:
+
+- **Image**: Exibição de imagens
+- **ImageBackground**: Imagem como fundo
+
+### Interação:
+
+- **Button**: Botão básico
+- **TouchableOpacity**: Toque com opacidade
+- **TouchableHighlight**: Toque com destaque
+- **TouchableWithoutFeedback**: Toque sem feedback
+- **Pressable**: Componente de pressão moderno
+
+### Controles:
+
+- **Switch**: Interruptor on/off
+- **Slider**: Controle deslizante
+
+### Feedback Visual:
+
+- **ActivityIndicator**: Indicador de carregamento
+- **Alert**: Alertas do sistema
+- **Modal**: Janela modal
+
+### Utilidades:
+
+- **RefreshControl**: Pull-to-refresh
+- **StatusBar**: Controle da barra de status
+
+---
+
+## 📚 Próxima Aula
+
+Na **Aula 03** veremos:
+
+- **Estilização com StyleSheet**
+- **Flexbox no React Native**
+- **Propriedades de layout**
+- **Responsive design**
+- **Temas e cores**
+
+---
+
+_Última atualização: Agosto 2025_

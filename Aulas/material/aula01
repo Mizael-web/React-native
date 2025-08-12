@@ -1,0 +1,698 @@
+# React Native - Aula 01
+
+## 📱 O que é React Native?
+
+React Native é um framework de desenvolvimento mobile criado pelo Facebook (Meta) em 2015, que permite criar aplicações nativas para iOS e Android usando JavaScript e React. Diferente de outras soluções híbridas, o React Native compila para código nativo, oferecendo performance próxima a aplicações desenvolvidas nativamente.
+
+### Principais características:
+- **Write Once, Run Anywhere**: Um código base para múltiplas plataformas
+- **Performance nativa**: Componentes compilados para código nativo
+- **Hot Reload**: Atualizações instantâneas durante o desenvolvimento
+- **Comunidade ativa**: Grande ecossistema de bibliotecas e ferramentas
+
+---
+
+## 🌐 Diferenças entre React Native e React Web
+
+| Aspecto | React Web | React Native |
+|---------|-----------|--------------|
+| **Plataforma** | Navegadores web | Dispositivos móveis (iOS/Android) |
+| **Elementos** | HTML (div, span, p, etc.) | Componentes nativos (View, Text, etc.) |
+| **Estilização** | CSS completo | StyleSheet (subset do CSS) |
+| **Navegação** | React Router | React Navigation ou navegação nativa |
+| **APIs** | Web APIs (DOM, fetch, etc.) | APIs nativas (câmera, GPS, sensores) |
+| **Bundling** | Webpack, Vite | Metro Bundler |
+| **Deployment** | Servidores web | App Store / Google Play |
+
+### Exemplo de código:
+
+**React Web:**
+```jsx
+<div style={{backgroundColor: 'blue'}}>
+  <p>Hello World!</p>
+</div>
+```
+
+**React Native:**
+```jsx
+<View style={{backgroundColor: 'blue'}}>
+  <Text>Hello World!</Text>
+</View>
+```
+
+---
+
+## 🏢 Empresas que Usam React Native
+
+### Grandes empresas:
+- **Meta (Facebook)** - Facebook, Instagram, Messenger
+- **Microsoft** - Skype, Xbox Game Bar
+- **Uber** - Uber Eats (versões anteriores)
+- **Airbnb** - App principal (descontinuado em 2018, mas ainda usado em projetos menores)
+- **Discord** - Aplicativo mobile
+- **Shopify** - Shopify Mobile
+- **Tesla** - Aplicativo Tesla
+- **Bloomberg** - Bloomberg Consumer
+- **Walmart** - Aplicativo de e-commerce
+- **Pinterest** - Aplicativo mobile
+- **SoundCloud** - Player mobile
+
+### Empresas brasileiras:
+- **Nubank** - Alguns componentes
+- **Magazine Luiza** - App mobile
+- **Globo** - Globoplay
+- **iFood** - Componentes do app
+
+---
+
+## ⚖️ Vantagens e Desvantagens
+
+### ✅ Vantagens do React Native
+
+#### Em relação ao desenvolvimento nativo (Kotlin/Java - Swift):
+- **Produtividade**: Um código para duas plataformas
+- **Equipe unificada**: Desenvolvedores JavaScript podem trabalhar em mobile
+- **Menor custo**: Redução significativa no tempo de desenvolvimento
+- **Manutenção**: Correções e features aplicadas simultaneamente
+- **Reutilização**: Compartilhamento de lógica de negócio
+
+#### Em relação ao Flutter (Dart):
+- **Curva de aprendizado**: JavaScript é mais popular que Dart
+- **Ecossistema**: Maior quantidade de bibliotecas JavaScript
+- **Talent pool**: Mais desenvolvedores JavaScript disponíveis
+- **Web integration**: Mais fácil integração com projetos web existentes
+
+### ❌ Desvantagens do React Native
+
+#### Em relação ao desenvolvimento nativo:
+- **Performance**: Ligeiramente inferior para apps muito complexos
+- **Acesso limitado**: Algumas APIs nativas requerem módulos customizados
+- **Tamanho do app**: Bundle JavaScript adiciona overhead
+- **Debugging**: Mais complexo que desenvolvimento nativo puro
+- **Platform-specific features**: Demora para suportar recursos mais recentes
+
+#### Em relação ao Flutter:
+- **Performance**: Flutter pode ser mais rápido em animações complexas
+- **Consistência visual**: Flutter oferece maior controle sobre UI
+- **Compilação**: Flutter compila para código nativo real (vs JavaScript bridge)
+- **Hot reload**: Flutter tem hot reload mais estável
+
+### 📊 Comparativo de Performance
+
+| Framework | Performance | Curva de Aprendizado | Ecossistema | Adoção |
+|-----------|-------------|---------------------|-------------|---------|
+| **React Native** | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+| **Flutter** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| **Nativo (Kotlin/Swift)** | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ |
+
+---
+
+## 🚀 Configuração do Ambiente de Desenvolvimento
+
+### Pré-requisitos
+
+1. **Node.js** (versão 16 ou superior)
+2. **npm ou yarn**
+3. **Git**
+4. **Android Studio** (para desenvolvimento Android)
+5. **Xcode** (para desenvolvimento iOS - apenas macOS)
+
+---
+
+## 📱 Desenvolvimento com Expo
+
+### O que é Expo?
+
+Expo é uma plataforma que simplifica o desenvolvimento React Native, fornecendo ferramentas e serviços que eliminam a necessidade de configuração complexa do ambiente nativo.
+
+### Instalação do Expo CLI
+
+```bash
+# Instalar o Expo CLI globalmente
+npm install -g @expo/cli
+
+# Verificar a instalação
+npm expo --version
+```
+
+### Criando um Projeto com Template Blank
+
+#### Templates Expo Disponíveis:
+
+```bash
+# JavaScript - Template em branco
+npx create-expo-app --template blank MeuApp
+
+# TypeScript - Template em branco
+npx create-expo-app --template blank-typescript MeuAppTS
+
+# JavaScript - Com navegação incluída
+npx create-expo-app --template tabs MeuApp
+
+# TypeScript - Com navegação incluída  
+npx create-expo-app --template tabs-typescript MeuAppTS
+```
+
+**Exemplo prático:**
+```bash
+# Criar projeto Expo em JavaScript
+npx create-expo-app --template blank MeuApp
+
+# Navegar para o diretório
+cd MeuApp
+
+# Iniciar o projeto
+npm expo start
+```
+
+### Comandos Expo Essenciais
+
+```bash
+# Iniciar o servidor de desenvolvimento
+expo start
+
+# Iniciar com tunnel (para teste em dispositivos externos)
+npm expo start --tunnel
+
+# Iniciar apenas para Android
+npm expo start --android
+
+# Iniciar apenas para iOS
+npm expo start --ios
+
+# Limpar cache
+npm expo start --clear
+
+# Build para produção
+npm expo build:android
+npm expo build:ios
+```
+
+### Usando o Túnel do Expo
+
+O parâmetro `--tunnel` é útil quando você precisa testar o app em dispositivos que não estão na mesma rede:
+
+```bash
+# Iniciar com túnel
+npm expo start --tunnel
+```
+
+**Quando usar o túnel:**
+- Dispositivo em rede diferente
+- Firewall corporativo bloqueando conexões locais
+- Teste com colaboradores remotos
+- Problemas de conectividade na rede local
+
+**Observações sobre o túnel:**
+- Mais lento que conexão direta
+- Requer conta Expo
+- Limitações de banda podem afetar a performance
+
+### Estrutura de um Projeto Expo
+
+#### Expo JavaScript (--template blank):
+```
+MeuApp/
+├── App.js              # Componente principal (JSX)
+├── app.json            # Configurações do app
+├── package.json        # Dependências
+├── babel.config.js     # Configuração do Babel
+├── assets/             # Imagens, ícones, etc.
+│   ├── icon.png
+│   └── splash.png
+└── node_modules/       # Dependências instaladas
+```
+
+#### Expo TypeScript (--template blank-typescript):
+```
+MeuApp/
+├── App.tsx             # Componente principal (TSX)
+├── app.json            # Configurações do app
+├── package.json        # Dependências
+├── tsconfig.json       # Configuração TypeScript
+├── babel.config.js     # Configuração do Babel
+├── assets/             # Imagens, ícones, etc.
+│   ├── icon.png
+│   └── splash.png
+└── node_modules/       # Dependências instaladas
+```
+
+### 📝 Exemplos de Código por Template
+
+#### App.js (JavaScript/JSX):
+```jsx
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text>Open up App.js to start working on your app!</Text>
+      <StatusBar style="auto" />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
+```
+
+#### App.tsx (TypeScript/TSX):
+```tsx
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View } from 'react-native';
+
+export default function App(): JSX.Element {
+  return (
+    <View style={styles.container}>
+      <Text>Open up App.tsx to start working on your app!</Text>
+      <StatusBar style="auto" />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
+```
+
+## 🔄 **Compatibilidade dos Comandos**
+
+### ✅ **Comandos que funcionam em AMBOS os templates:**
+
+#### Comandos Node.js/npm (funcionam em todos):
+```powershell
+# Instalação de dependências
+npm install [package-name]
+npm install react-navigation
+npm install axios
+
+# Scripts do package.json
+npm start
+npm run android  # apenas React Native CLI
+npm run ios      # apenas React Native CLI
+```
+
+#### Comandos de desenvolvimento:
+```powershell
+# Limpeza de cache
+npm cache clean --force
+npx react-native start --reset-cache  # apenas React Native CLI
+expo start --clear                     # apenas Expo
+```
+
+### ⚠️ **Comandos específicos por tipo:**
+
+#### 🤖 **React Native CLI (JavaScript OU TypeScript):**
+```powershell
+# Executar no Android/iOS
+npx react-native run-android
+npx react-native run-ios
+
+# Logs específicos
+npx react-native log-android
+npx react-native log-ios
+
+# Build para produção
+cd android && .\gradlew assembleRelease
+```
+
+#### 📱 **Expo (JavaScript OU TypeScript):**
+```bash
+# Comandos específicos do Expo
+expo start
+expo start --tunnel
+expo start --android
+expo start --ios
+expo build:android
+expo build:ios
+```
+
+### 🎯 **Resumo Prático:**
+
+| Funcionalidade | React Native CLI (JS/TS) | Expo (JS/TS) |
+|----------------|---------------------------|---------------|
+| **Instalação de libs** | ✅ npm install | ✅ npm install |
+| **Hot Reload** | ✅ Fast Refresh | ✅ Fast Refresh |
+| **Debugging** | ✅ Chrome DevTools | ✅ Chrome DevTools |
+| **Módulos nativos** | ✅ Completo | ⚠️ Limitado ao Expo SDK |
+| **Build customizado** | ✅ Controle total | ⚠️ Via Expo Application Services |
+| **Configuração** | ⚠️ Complexa | ✅ Simples |
+| **Learning curve** | ⚠️ Maior | ✅ Menor |
+
+**Conclusão:** Os comandos de desenvolvimento JavaScript/TypeScript são os mesmos, mas os comandos de build e execução são diferentes entre React Native CLI e Expo.
+
+### Configuração do Android Studio
+
+#### 1. Instalar Android Studio
+- Baixar do site oficial: https://developer.android.com/studio
+- Instalar com as configurações padrão
+- Aceitar todas as licenças SDK
+
+#### 2. Configurar Variáveis de Ambiente
+
+**ATENÇÃO**: Substitua `[USUARIO]` pelo seu nome de usuário real do Windows.
+
+**Windows (PowerShell) - Temporário:**
+```powershell
+# Configuração temporária (válida apenas na sessão atual)
+$env:ANDROID_HOME = "C:\Users\[USUARIO]\AppData\Local\Android\Sdk"
+$env:PATH += ";$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\tools"
+
+# Exemplo com usuário "valte":
+$env:ANDROID_HOME = "C:\Users\valte\AppData\Local\Android\Sdk"
+$env:PATH += ";$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\tools"
+```
+
+**Para configuração permanente no Windows:**
+1. Pressionar `Win + R`, digitar `sysdm.cpl` e pressionar Enter
+2. Clicar em "Variáveis de Ambiente"
+3. Em "Variáveis do sistema", clicar em "Novo"
+4. Nome da variável: `ANDROID_HOME`
+5. Valor: `C:\Users\[USUARIO]\AppData\Local\Android\Sdk`
+6. Editar a variável `Path` e adicionar:
+   - `%ANDROID_HOME%\platform-tools`
+   - `%ANDROID_HOME%\tools`
+7. Reiniciar o PowerShell/Terminal
+
+**Verificar se o caminho existe:**
+```powershell
+# Verificar se o diretório SDK existe
+Test-Path "C:\Users\$env:USERNAME\AppData\Local\Android\Sdk"
+```
+
+#### 3. Verificar Configuração
+
+```powershell
+# Verificar se as variáveis estão configuradas
+echo $env:ANDROID_HOME
+echo $env:PATH
+
+# Verificar se adb está funcionando
+adb devices
+
+# Verificar versão do adb
+adb version
+
+# Listar pacotes SDK instalados
+sdkmanager --list
+```
+
+**Problemas comuns:**
+- Se `adb` não for reconhecido, verificar se o PATH está correto
+- Se o caminho não existir, verificar se o Android Studio foi instalado corretamente
+- Reiniciar o terminal após configurar as variáveis
+
+### Criando Projeto React Native CLI
+
+**Pré-requisitos importantes:**
+1. Node.js instalado (versão 16 ou superior)
+2. Android Studio instalado e configurado
+3. Variáveis de ambiente configuradas
+4. Emulador Android ou dispositivo físico conectado
+
+#### 📋 Diferenças entre Templates
+
+**React Native CLI vs Expo:**
+- **React Native CLI**: Acesso completo ao código nativo (Android/iOS)
+- **Expo**: Ambiente simplificado, sem acesso direto ao código nativo
+
+**Templates disponíveis:**
+
+| Template | Comando | Linguagem | Uso |
+|----------|---------|-----------|-----|
+| **JavaScript (padrão)** | `npx react-native@latest init MeuApp` | JavaScript/JSX | Desenvolvimento padrão |
+| **TypeScript** | `npx react-native@latest init MeuApp --template react-native-template-typescript` | TypeScript/TSX | Projetos com tipagem |
+| **Expo Blank** | `npx create-expo-app --template blank MeuApp` | JavaScript/JSX | Expo simplificado |
+| **Expo TypeScript** | `npx create-expo-app --template blank-typescript MeuApp` | TypeScript/TSX | Expo com tipagem |
+
+```powershell
+# Verificar versões necessárias
+node --version
+npm --version
+
+# OPÇÃO 1: React Native CLI - JavaScript (padrão)
+npx react-native@latest init MeuAppNativo
+
+# OPÇÃO 2: React Native CLI - TypeScript
+npx react-native@latest init MeuAppNativo --template react-native-template-typescript
+
+# OPÇÃO 3: Expo - JavaScript
+npx create-expo-app --template blank MeuAppExpo
+
+# OPÇÃO 4: Expo - TypeScript
+npx create-expo-app --template blank-typescript MeuAppExpo
+
+# Navegar para o diretório
+cd MeuAppNativo  # ou MeuAppExpo
+
+# Verificar se o projeto foi criado corretamente
+ls
+```
+
+#### 🔄 **Qual escolher?**
+
+**Use React Native CLI quando:**
+- Precisar de módulos nativos customizados
+- Acesso a APIs específicas do Android/iOS
+- Controle total sobre o build
+- Integração com código nativo existente
+
+**Use Expo quando:**
+- Desenvolvimento rápido e simples
+- Não precisar de módulos nativos específicos
+- Prototipagem e aprendizado
+- Deploy simplificado
+
+### Executando no Android
+
+**Antes de executar, verificar:**
+1. Emulador Android está rodando OU dispositivo físico conectado
+2. Estar dentro do diretório do projeto
+
+```powershell
+# Verificar se há dispositivos/emuladores conectados
+adb devices
+
+# Se não houver dispositivos, iniciar emulador primeiro
+emulator -list-avds
+emulator -avd [NOME_DO_AVD]
+```
+
+**Método 1 - Um comando (recomendado):**
+```powershell
+# Executar o projeto diretamente (inicia Metro automaticamente)
+npx react-native run-android
+```
+
+**Método 2 - Dois terminais separados:**
+```powershell
+# Terminal 1: Iniciar o Metro Bundler
+npx react-native start
+
+# Terminal 2: Executar no Android (em outro terminal)
+npx react-native run-android
+```
+
+**Comandos úteis de debug:**
+```powershell
+# Limpar cache e executar
+npx react-native start --reset-cache
+
+# Executar em modo release
+npx react-native run-android --variant=release
+
+# Logs específicos do Android
+npx react-native log-android
+```
+
+### 🚨 Troubleshooting - Problemas Comuns
+
+#### Erro: "O sistema não pode encontrar o caminho especificado"
+```powershell
+# Verificar se o Node.js está instalado
+node --version
+
+# Verificar se o npm está funcionando
+npm --version
+
+# Limpar cache do npm
+npm cache clean --force
+
+# Tentar criar projeto novamente
+npx react-native@latest init MeuAppNativo
+```
+
+#### Erro: "Android SDK not found"
+```powershell
+# Verificar se ANDROID_HOME está configurado
+echo $env:ANDROID_HOME
+
+# Verificar se o caminho existe
+Test-Path $env:ANDROID_HOME
+
+# Se não existir, reconfigurar as variáveis de ambiente
+```
+
+#### Erro: "No connected devices"
+```powershell
+# Verificar dispositivos conectados
+adb devices
+
+# Se vazio, iniciar emulador ou conectar dispositivo físico
+# Para emulador:
+emulator -list-avds
+emulator -avd Pixel_4_API_30  # substituir pelo nome do seu AVD
+```
+
+#### Erro de permissões ou build
+```powershell
+# Limpar projeto (Windows)
+cd android
+.\gradlew clean
+cd ..
+
+# Limpar cache do React Native
+npx react-native start --reset-cache
+
+# Tentar executar novamente
+npx react-native run-android
+```
+
+### Estrutura do Projeto React Native CLI
+
+```
+MeuAppNativo/
+├── android/            # Código nativo Android
+├── ios/               # Código nativo iOS
+├── src/               # Código JavaScript (opcional)
+├── App.js             # Componente principal
+├── index.js           # Ponto de entrada
+├── package.json       # Dependências
+├── metro.config.js    # Configuração do Metro
+└── react-native.config.js  # Configurações RN
+```
+
+### Configuração de Emulador Android
+
+#### Via Android Studio:
+1. Abrir Android Studio
+2. Tools > AVD Manager
+3. Create Virtual Device
+4. Escolher dispositivo (ex: Pixel 4)
+5. Escolher system image (Android 11+)
+6. Finish
+
+#### Via linha de comando:
+```powershell
+# Listar AVDs disponíveis
+emulator -list-avds
+
+# Iniciar emulador específico
+emulator -avd [NOME_DO_AVD]
+
+# Exemplo prático:
+emulator -avd Pixel_4_API_30
+
+# Iniciar em background
+Start-Process emulator -ArgumentList "-avd", "Pixel_4_API_30"
+```
+
+---
+
+## 🛠️ Ferramentas e Comandos Úteis
+
+### Debugging
+
+```powershell
+# Logs do React Native para Android
+npx react-native log-android
+
+# Logs do React Native para iOS (apenas macOS)
+# npx react-native log-ios
+
+# Limpar cache do Metro
+npx react-native start --reset-cache
+
+# Abrir menu de debug no emulador
+# Pressionar Ctrl+M no emulador
+# Ou shake no dispositivo físico
+
+# Verificar logs do dispositivo Android
+adb logcat
+
+# Filtrar logs por tag
+adb logcat -s "ReactNativeJS"
+```
+
+### Principais Comandos
+
+```powershell
+# Instalar dependência
+npm install [package-name]
+
+# Instalar dependência nativa
+npm install [package-name]
+# Para iOS (apenas macOS):
+# cd ios && pod install
+
+# Limpar build (Windows)
+cd android
+.\gradlew clean
+cd ..
+
+# Gerar APK de release (Windows)
+cd android
+.\gradlew assembleRelease
+cd ..
+
+# Localizar APK gerado
+ls android\app\build\outputs\apk\release\
+```
+
+### Hot Reload vs Fast Refresh
+
+- **Hot Reload**: Recarrega automaticamente quando há mudanças
+- **Fast Refresh**: Versão melhorada que preserva estado dos componentes
+
+Para ativar:
+- Shake o dispositivo → "Enable Fast Refresh"
+- Ou `Ctrl + M` no emulador
+
+---
+
+## 📚 Próximos Passos
+
+1. **Componentes básicos**: View, Text, Image, ScrollView
+2. **Navegação**: React Navigation
+3. **Estado**: useState, useEffect, Context API
+4. **Styling**: StyleSheet, Flexbox
+5. **APIs**: Fetch, Async Storage
+6. **Bibliotecas úteis**: React Native Elements, NativeBase
+7. **Deploy**: Google Play Store, Apple App Store
+
+---
+
+## 🔗 Recursos Adicionais
+
+- **Documentação oficial**: https://reactnative.dev/
+- **Expo docs**: https://docs.expo.dev/
+- **React Navigation**: https://reactnavigation.org/
+- **Awesome React Native**: https://github.com/jondot/awesome-react-native
+- **React Native Community**: https://github.com/react-native-community
+
+---
+
+
+*Última atualização: Agosto 2025*

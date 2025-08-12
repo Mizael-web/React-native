@@ -1,0 +1,1700 @@
+# React Native - Aula 03: StyleSheet
+
+## 🎨 O que é StyleSheet?
+
+O **StyleSheet** é a API do React Native para criar e gerenciar estilos de forma eficiente. É similar ao CSS, mas otimizado para aplicações mobile e com algumas diferenças importantes.
+
+### Principais características:
+- **Performance otimizada**: Estilos são validados e otimizados em tempo de compilação
+- **Sintaxe JavaScript**: Propriedades escritas em camelCase
+- **Flexbox por padrão**: Sistema de layout baseado em Flexbox
+- **Específico para mobile**: Propriedades adaptadas para iOS e Android
+
+### 🔧 **Como usar:**
+
+```jsx
+import { StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela disponível
+    backgroundColor: '#fff', // Cor de fundo branca
+  },
+});
+```
+
+---
+
+## 📐 1. Layout (Flexbox)
+
+### 🎯 **Para que serve:**
+Controla como os elementos são posicionados e organizados na tela usando o sistema Flexbox.
+
+### 🔧 **Propriedades principais:**
+
+#### `flex`
+- Controla o crescimento do elemento em relação aos irmãos
+- **Valores:** números (0, 1, 2, etc.)
+
+#### `flexDirection`
+- Define a direção principal do layout
+- **Valores:** `'row'`, `'column'`, `'row-reverse'`, `'column-reverse'`
+
+#### `justifyContent`
+- Alinha elementos ao longo do eixo principal
+- **Valores:** `'flex-start'`, `'center'`, `'flex-end'`, `'space-between'`, `'space-around'`, `'space-evenly'`
+
+#### `alignItems`
+- Alinha elementos ao longo do eixo transversal
+- **Valores:** `'flex-start'`, `'center'`, `'flex-end'`, `'stretch'`, `'baseline'`
+
+#### `position`
+- Define o tipo de posicionamento
+- **Valores:** `'relative'`, `'absolute'`
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Layout Básico com Flexbox:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.headerText}>Header</Text>
+      </View>
+      <View style={styles.content}>
+        <Text style={styles.contentText}>Content</Text>
+      </View>
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>Footer</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a altura da tela
+    flexDirection: 'column', // Organiza filhos em coluna (padrão)
+  },
+  header: {
+    flex: 1, // Ocupa 1 parte do espaço disponível
+    backgroundColor: '#3498db', // Cor azul
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  content: {
+    flex: 3, // Ocupa 3 partes do espaço (3x maior que header/footer)
+    backgroundColor: '#2ecc71', // Cor verde
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  footer: {
+    flex: 1, // Ocupa 1 parte do espaço disponível
+    backgroundColor: '#e74c3c', // Cor vermelha
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  headerText: {
+    color: 'white', // Cor do texto branca
+    fontSize: 18, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+  contentText: {
+    color: 'white', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+  },
+  footerText: {
+    color: 'white', // Cor do texto branca
+    fontSize: 14, // Tamanho da fonte
+  },
+});
+```
+
+#### Exemplo 2 - Diferentes FlexDirections:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.rowContainer}>
+        <View style={styles.box}><Text>1</Text></View>
+        <View style={styles.box}><Text>2</Text></View>
+        <View style={styles.box}><Text>3</Text></View>
+      </View>
+      
+      <View style={styles.columnContainer}>
+        <View style={styles.box}><Text>A</Text></View>
+        <View style={styles.box}><Text>B</Text></View>
+        <View style={styles.box}><Text>C</Text></View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px em todos os lados
+  },
+  rowContainer: {
+    flex: 1, // Ocupa metade do espaço disponível
+    flexDirection: 'row', // Organiza filhos em linha horizontal
+    justifyContent: 'space-around', // Distribui espaço igualmente ao redor dos elementos
+    alignItems: 'center', // Centraliza elementos verticalmente
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+    margin: 10, // Margem externa de 10px
+  },
+  columnContainer: {
+    flex: 1, // Ocupa metade do espaço disponível
+    flexDirection: 'column', // Organiza filhos em coluna vertical
+    justifyContent: 'space-around', // Distribui espaço igualmente ao redor dos elementos
+    alignItems: 'center', // Centraliza elementos horizontalmente
+    backgroundColor: '#bdc3c7', // Cor de fundo cinza
+    margin: 10, // Margem externa de 10px
+  },
+  box: {
+    width: 50, // Largura fixa de 50px
+    height: 50, // Altura fixa de 50px
+    backgroundColor: '#3498db', // Cor de fundo azul
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+});
+```
+
+#### Exemplo 3 - Posicionamento Absoluto:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.relativeBox}>
+        <Text>Relative Box</Text>
+      </View>
+      
+      <View style={styles.absoluteTopLeft}>
+        <Text style={styles.absoluteText}>Top Left</Text>
+      </View>
+      
+      <View style={styles.absoluteTopRight}>
+        <Text style={styles.absoluteText}>Top Right</Text>
+      </View>
+      
+      <View style={styles.absoluteBottomCenter}>
+        <Text style={styles.absoluteText}>Bottom Center</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+  },
+  relativeBox: {
+    backgroundColor: '#3498db', // Cor de fundo azul
+    padding: 20, // Espaçamento interno de 20px
+    margin: 20, // Margem externa de 20px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  absoluteTopLeft: {
+    position: 'absolute', // Posicionamento absoluto (sobrepõe outros elementos)
+    top: 50, // 50px do topo da tela
+    left: 20, // 20px da esquerda da tela
+    backgroundColor: '#e74c3c', // Cor de fundo vermelha
+    padding: 10, // Espaçamento interno de 10px
+    borderRadius: 5, // Cantos arredondados de 5px
+  },
+  absoluteTopRight: {
+    position: 'absolute', // Posicionamento absoluto
+    top: 50, // 50px do topo da tela
+    right: 20, // 20px da direita da tela
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+    padding: 10, // Espaçamento interno de 10px
+    borderRadius: 5, // Cantos arredondados de 5px
+  },
+  absoluteBottomCenter: {
+    position: 'absolute', // Posicionamento absoluto
+    bottom: 50, // 50px do fundo da tela
+    left: '50%', // 50% da largura da tela (centraliza horizontalmente)
+    marginLeft: -50, // Ajuste para centralizar (metade da largura do elemento)
+    width: 100, // Largura fixa de 100px
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+    padding: 10, // Espaçamento interno de 10px
+    borderRadius: 5, // Cantos arredondados de 5px
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  absoluteText: {
+    color: 'white', // Cor do texto branca
+    fontSize: 12, // Tamanho da fonte pequeno
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+---
+
+## 📏 2. Tamanho e Espaçamento
+
+### 🎯 **Para que serve:**
+Define dimensões dos elementos e espaçamentos internos (padding) e externos (margin).
+
+### 🔧 **Propriedades principais:**
+
+#### Dimensões:
+- `width`, `height` - Largura e altura fixas
+- `minWidth`, `maxWidth` - Largura mínima e máxima
+- `minHeight`, `maxHeight` - Altura mínima e máxima
+
+#### Margins (espaçamento externo):
+- `margin` - Todas as direções
+- `marginHorizontal` - Esquerda e direita
+- `marginVertical` - Cima e baixo
+- `marginTop`, `marginRight`, `marginBottom`, `marginLeft` - Direções específicas
+
+#### Padding (espaçamento interno):
+- `padding` - Todas as direções
+- `paddingHorizontal` - Esquerda e direita
+- `paddingVertical` - Cima e baixo
+- `paddingTop`, `paddingRight`, `paddingBottom`, `paddingLeft` - Direções específicas
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Dimensões e Espaçamentos:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.fixedSize}>
+        <Text style={styles.text}>Tamanho Fixo</Text>
+        <Text style={styles.smallText}>200x100</Text>
+      </View>
+      
+      <View style={styles.withMargin}>
+        <Text style={styles.text}>Com Margin</Text>
+        <Text style={styles.smallText}>margin: 20</Text>
+      </View>
+      
+      <View style={styles.withPadding}>
+        <Text style={styles.text}>Com Padding</Text>
+        <Text style={styles.smallText}>padding: 30</Text>
+      </View>
+      
+      <View style={styles.combined}>
+        <Text style={styles.text}>Margin + Padding</Text>
+        <Text style={styles.smallText}>m:15, p:20</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+    padding: 20, // Espaçamento interno de 20px em todos os lados
+  },
+  fixedSize: {
+    width: 200, // Largura fixa de 200px
+    height: 100, // Altura fixa de 100px
+    backgroundColor: '#3498db', // Cor de fundo azul
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    marginBottom: 20, // Margem inferior de 20px
+  },
+  withMargin: {
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+    margin: 20, // Margem externa de 20px em todos os lados
+    padding: 15, // Espaçamento interno de 15px em todos os lados
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  withPadding: {
+    backgroundColor: '#e74c3c', // Cor de fundo vermelha
+    padding: 30, // Espaçamento interno de 30px em todos os lados
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    marginBottom: 20, // Margem inferior de 20px
+  },
+  combined: {
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+    margin: 15, // Margem externa de 15px em todos os lados
+    padding: 20, // Espaçamento interno de 20px em todos os lados
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  text: {
+    color: 'white', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+  smallText: {
+    color: 'white', // Cor do texto branca
+    fontSize: 12, // Tamanho da fonte pequeno
+  },
+});
+```
+
+#### Exemplo 2 - Margin e Padding Específicos:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.marginExample}>
+        <Text style={styles.text}>Margins Específicas</Text>
+        <Text style={styles.smallText}>Top:30, Bottom:10</Text>
+      </View>
+      
+      <View style={styles.paddingExample}>
+        <Text style={styles.text}>Paddings Específicos</Text>
+        <Text style={styles.smallText}>Horizontal:40, Vertical:20</Text>
+      </View>
+      
+      <View style={styles.asymmetricExample}>
+        <Text style={styles.text}>Assimétrico</Text>
+        <Text style={styles.smallText}>Cada lado diferente</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+    padding: 20, // Espaçamento interno de 20px
+  },
+  marginExample: {
+    backgroundColor: '#9b59b6', // Cor de fundo roxa
+    marginTop: 30, // Margem superior de 30px
+    marginBottom: 10, // Margem inferior de 10px
+    marginHorizontal: 20, // Margem horizontal (esquerda e direita) de 20px
+    padding: 15, // Espaçamento interno de 15px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  paddingExample: {
+    backgroundColor: '#34495e', // Cor de fundo cinza escuro
+    margin: 10, // Margem externa de 10px em todos os lados
+    paddingHorizontal: 40, // Espaçamento interno horizontal (esquerda e direita) de 40px
+    paddingVertical: 20, // Espaçamento interno vertical (cima e baixo) de 20px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  asymmetricExample: {
+    backgroundColor: '#e67e22', // Cor de fundo laranja escuro
+    marginTop: 5, // Margem superior de 5px
+    marginRight: 30, // Margem direita de 30px
+    marginBottom: 25, // Margem inferior de 25px
+    marginLeft: 10, // Margem esquerda de 10px
+    paddingTop: 25, // Espaçamento interno superior de 25px
+    paddingRight: 10, // Espaçamento interno direito de 10px
+    paddingBottom: 15, // Espaçamento interno inferior de 15px
+    paddingLeft: 35, // Espaçamento interno esquerdo de 35px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  text: {
+    color: 'white', // Cor do texto branca
+    fontSize: 14, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+  smallText: {
+    color: 'white', // Cor do texto branca
+    fontSize: 11, // Tamanho da fonte pequeno
+  },
+});
+```
+
+---
+
+## 🖼️ 3. Bordas
+
+### 🎯 **Para que serve:**
+Adiciona bordas aos elementos, controlando espessura, cor, estilo e raio de arredondamento.
+
+### 🔧 **Propriedades principais:**
+
+#### Espessura:
+- `borderWidth` - Todas as bordas
+- `borderTopWidth`, `borderRightWidth`, `borderBottomWidth`, `borderLeftWidth` - Específicas
+
+#### Cores:
+- `borderColor` - Todas as bordas
+- `borderTopColor`, `borderRightColor`, `borderBottomColor`, `borderLeftColor` - Específicas
+
+#### Raio:
+- `borderRadius` - Todos os cantos
+- `borderTopLeftRadius`, `borderTopRightRadius`, `borderBottomLeftRadius`, `borderBottomRightRadius` - Específicos
+
+#### Estilo:
+- `borderStyle` - `'solid'`, `'dotted'`, `'dashed'`
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Diferentes Tipos de Bordas:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.solidBorder}>
+        <Text style={styles.text}>Borda Sólida</Text>
+      </View>
+      
+      <View style={styles.dottedBorder}>
+        <Text style={styles.text}>Borda Pontilhada</Text>
+      </View>
+      
+      <View style={styles.dashedBorder}>
+        <Text style={styles.text}>Borda Tracejada</Text>
+      </View>
+      
+      <View style={styles.thickBorder}>
+        <Text style={styles.text}>Borda Grossa</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    justifyContent: 'space-around', // Distribui elementos com espaço igual ao redor
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+  },
+  solidBorder: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#3498db', // Cor de fundo azul
+    borderWidth: 2, // Espessura da borda de 2px
+    borderColor: '#2c3e50', // Cor da borda cinza escuro
+    borderStyle: 'solid', // Estilo da borda sólida
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  dottedBorder: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+    borderWidth: 3, // Espessura da borda de 3px
+    borderColor: '#27ae60', // Cor da borda verde escuro
+    borderStyle: 'dotted', // Estilo da borda pontilhada
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  dashedBorder: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#e74c3c', // Cor de fundo vermelha
+    borderWidth: 2, // Espessura da borda de 2px
+    borderColor: '#c0392b', // Cor da borda vermelha escura
+    borderStyle: 'dashed', // Estilo da borda tracejada
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  thickBorder: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+    borderWidth: 5, // Espessura da borda de 5px (grossa)
+    borderColor: '#d35400', // Cor da borda laranja escura
+    borderStyle: 'solid', // Estilo da borda sólida
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  text: {
+    color: 'white', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+#### Exemplo 2 - BorderRadius e Cantos Específicos:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.roundedCorners}>
+        <Text style={styles.text}>Cantos Arredondados</Text>
+      </View>
+      
+      <View style={styles.circularBorder}>
+        <Text style={styles.text}>Circular</Text>
+      </View>
+      
+      <View style={styles.specificCorners}>
+        <Text style={styles.text}>Cantos Específicos</Text>
+      </View>
+      
+      <View style={styles.asymmetricCorners}>
+        <Text style={styles.text}>Assimétrico</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    justifyContent: 'space-around', // Distribui elementos com espaço igual ao redor
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+  },
+  roundedCorners: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#9b59b6', // Cor de fundo roxa
+    borderRadius: 15, // Raio dos cantos arredondados de 15px
+    borderWidth: 2, // Espessura da borda de 2px
+    borderColor: '#8e44ad', // Cor da borda roxa escura
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  circularBorder: {
+    width: 120, // Largura fixa de 120px
+    height: 120, // Altura fixa de 120px
+    backgroundColor: '#1abc9c', // Cor de fundo verde água
+    borderRadius: 60, // Raio de 60px (metade da largura/altura = círculo)
+    borderWidth: 3, // Espessura da borda de 3px
+    borderColor: '#16a085', // Cor da borda verde água escura
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    alignSelf: 'center', // Centraliza o elemento na tela
+  },
+  specificCorners: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#34495e', // Cor de fundo cinza escuro
+    borderTopLeftRadius: 25, // Raio do canto superior esquerdo de 25px
+    borderBottomRightRadius: 25, // Raio do canto inferior direito de 25px
+    borderWidth: 2, // Espessura da borda de 2px
+    borderColor: '#2c3e50', // Cor da borda cinza muito escuro
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  asymmetricCorners: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#e67e22', // Cor de fundo laranja escuro
+    borderTopLeftRadius: 30, // Raio do canto superior esquerdo de 30px
+    borderTopRightRadius: 5, // Raio do canto superior direito de 5px
+    borderBottomLeftRadius: 5, // Raio do canto inferior esquerdo de 5px
+    borderBottomRightRadius: 30, // Raio do canto inferior direito de 30px
+    borderWidth: 2, // Espessura da borda de 2px
+    borderColor: '#d35400', // Cor da borda laranja muito escura
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  text: {
+    color: 'white', // Cor do texto branca
+    fontSize: 14, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+    textAlign: 'center', // Alinha texto ao centro
+  },
+});
+```
+
+#### Exemplo 3 - Bordas Específicas por Lado:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.topBorder}>
+        <Text style={styles.text}>Borda Superior</Text>
+      </View>
+      
+      <View style={styles.leftBorder}>
+        <Text style={styles.text}>Borda Esquerda</Text>
+      </View>
+      
+      <View style={styles.bottomBorder}>
+        <Text style={styles.text}>Borda Inferior</Text>
+      </View>
+      
+      <View style={styles.mixedBorders}>
+        <Text style={styles.text}>Bordas Mistas</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    justifyContent: 'space-around', // Distribui elementos com espaço igual ao redor
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+  },
+  topBorder: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#3498db', // Cor de fundo azul
+    borderTopWidth: 5, // Espessura da borda superior de 5px
+    borderTopColor: '#2980b9', // Cor da borda superior azul escuro
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  leftBorder: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+    borderLeftWidth: 8, // Espessura da borda esquerda de 8px
+    borderLeftColor: '#27ae60', // Cor da borda esquerda verde escuro
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  bottomBorder: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#e74c3c', // Cor de fundo vermelha
+    borderBottomWidth: 4, // Espessura da borda inferior de 4px
+    borderBottomColor: '#c0392b', // Cor da borda inferior vermelha escura
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  mixedBorders: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+    borderTopWidth: 3, // Espessura da borda superior de 3px
+    borderTopColor: '#e67e22', // Cor da borda superior laranja escuro
+    borderRightWidth: 6, // Espessura da borda direita de 6px
+    borderRightColor: '#d35400', // Cor da borda direita laranja muito escuro
+    borderBottomWidth: 2, // Espessura da borda inferior de 2px
+    borderBottomColor: '#e67e22', // Cor da borda inferior laranja escuro
+    borderLeftWidth: 4, // Espessura da borda esquerda de 4px
+    borderLeftColor: '#d35400', // Cor da borda esquerda laranja muito escuro
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  text: {
+    color: 'white', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+---
+
+## 🎨 4. Cores e Opacidade
+
+### 🎯 **Para que serve:**
+Controla as cores de fundo dos elementos e sua transparência.
+
+### 🔧 **Propriedades principais:**
+
+#### `backgroundColor`
+- Define a cor de fundo do elemento
+- **Valores:** cores hex (#FF0000), rgb(255,0,0), rgba(255,0,0,0.5), nomes ('red', 'blue')
+
+#### `opacity`
+- Controla a transparência do elemento completo
+- **Valores:** 0 (transparente) a 1 (opaco)
+
+#### `elevation` (Android)
+- Cria sombra elevando o elemento
+- **Valores:** números (0, 1, 2, 5, 10, etc.)
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Diferentes Formatos de Cores:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.hexColor}>
+        <Text style={styles.text}>Cor Hex: #3498db</Text>
+      </View>
+      
+      <View style={styles.rgbColor}>
+        <Text style={styles.text}>RGB: rgb(231, 76, 60)</Text>
+      </View>
+      
+      <View style={styles.rgbaColor}>
+        <Text style={styles.text}>RGBA: rgba(46, 204, 113, 0.7)</Text>
+      </View>
+      
+      <View style={styles.namedColor}>
+        <Text style={styles.text}>Nome: orange</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    justifyContent: 'space-around', // Distribui elementos com espaço igual ao redor
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+  },
+  hexColor: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#3498db', // Cor de fundo azul em formato hexadecimal
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    borderRadius: 10, // Cantos arredondados de 10px
+  },
+  rgbColor: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: 'rgb(231, 76, 60)', // Cor de fundo vermelha em formato RGB
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    borderRadius: 10, // Cantos arredondados de 10px
+  },
+  rgbaColor: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: 'rgba(46, 204, 113, 0.7)', // Cor de fundo verde com transparência (70% opaco)
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    borderRadius: 10, // Cantos arredondados de 10px
+  },
+  namedColor: {
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: 'orange', // Cor de fundo laranja usando nome da cor
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    borderRadius: 10, // Cantos arredondados de 10px
+  },
+  text: {
+    color: 'white', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+#### Exemplo 2 - Opacidade e Transparência:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.backgroundLayer}>
+        <Text style={styles.backgroundText}>Layer de Fundo</Text>
+      </View>
+      
+      <View style={styles.opacity100}>
+        <Text style={styles.text}>Opacity: 1.0</Text>
+      </View>
+      
+      <View style={styles.opacity75}>
+        <Text style={styles.text}>Opacity: 0.75</Text>
+      </View>
+      
+      <View style={styles.opacity50}>
+        <Text style={styles.text}>Opacity: 0.5</Text>
+      </View>
+      
+      <View style={styles.opacity25}>
+        <Text style={styles.text}>Opacity: 0.25</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+  },
+  backgroundLayer: {
+    position: 'absolute', // Posicionamento absoluto (fica por trás)
+    top: 100, // 100px do topo
+    left: 50, // 50px da esquerda
+    right: 50, // 50px da direita
+    height: 200, // Altura fixa de 200px
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    borderRadius: 15, // Cantos arredondados de 15px
+  },
+  backgroundText: {
+    color: 'white', // Cor do texto branca
+    fontSize: 18, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+  opacity100: {
+    marginTop: 120, // Margem superior de 120px
+    padding: 15, // Espaçamento interno de 15px
+    backgroundColor: '#3498db', // Cor de fundo azul
+    opacity: 1.0, // Opacidade 100% (totalmente opaco)
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  opacity75: {
+    padding: 15, // Espaçamento interno de 15px
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+    opacity: 0.75, // Opacidade 75% (25% transparente)
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  opacity50: {
+    padding: 15, // Espaçamento interno de 15px
+    backgroundColor: '#e74c3c', // Cor de fundo vermelha
+    opacity: 0.5, // Opacidade 50% (meio transparente)
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  opacity25: {
+    padding: 15, // Espaçamento interno de 15px
+    backgroundColor: '#9b59b6', // Cor de fundo roxa
+    opacity: 0.25, // Opacidade 25% (75% transparente)
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+  },
+  text: {
+    color: 'white', // Cor do texto branca
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+});
+```
+
+---
+
+## ✏️ 5. Tipografia (Text)
+
+### 🎯 **Para que serve:**
+Controla a aparência do texto: tamanho, família da fonte, peso, alinhamento e decorações.
+
+### 🔧 **Propriedades principais:**
+
+#### Fonte:
+- `fontFamily` - Família da fonte
+- `fontSize` - Tamanho da fonte (números)
+- `fontWeight` - Peso da fonte ('normal', 'bold', '100'-'900')
+- `fontStyle` - Estilo da fonte ('normal', 'italic')
+
+#### Alinhamento e Decoração:
+- `textAlign` - Alinhamento ('left', 'center', 'right', 'justify')
+- `textDecorationLine` - Decoração ('none', 'underline', 'line-through', 'underline line-through')
+- `textTransform` - Transformação ('none', 'uppercase', 'lowercase', 'capitalize')
+
+#### Espaçamento:
+- `letterSpacing` - Espaçamento entre letras
+- `lineHeight` - Altura da linha
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Diferentes Tamanhos e Pesos:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Título Principal</Text>
+      <Text style={styles.subtitle}>Subtítulo</Text>
+      <Text style={styles.normalText}>Texto normal do parágrafo</Text>
+      <Text style={styles.smallText}>Texto pequeno</Text>
+      <Text style={styles.boldText}>Texto em negrito</Text>
+      <Text style={styles.italicText}>Texto em itálico</Text>
+      <Text style={styles.lightText}>Texto leve</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#fff', // Cor de fundo branca
+  },
+  title: {
+    fontSize: 28, // Tamanho da fonte grande (28px)
+    fontWeight: 'bold', // Peso da fonte em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    marginBottom: 10, // Margem inferior de 10px
+    textAlign: 'center', // Alinhamento do texto centralizado
+  },
+  subtitle: {
+    fontSize: 22, // Tamanho da fonte médio-grande (22px)
+    fontWeight: '600', // Peso da fonte semi-negrito (600)
+    color: '#34495e', // Cor do texto cinza
+    marginBottom: 15, // Margem inferior de 15px
+    textAlign: 'center', // Alinhamento do texto centralizado
+  },
+  normalText: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    fontWeight: 'normal', // Peso da fonte normal
+    color: '#7f8c8d', // Cor do texto cinza claro
+    marginBottom: 10, // Margem inferior de 10px
+    lineHeight: 24, // Altura da linha de 24px (espaçamento entre linhas)
+  },
+  smallText: {
+    fontSize: 12, // Tamanho da fonte pequeno (12px)
+    color: '#95a5a6', // Cor do texto cinza muito claro
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  boldText: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    fontWeight: 'bold', // Peso da fonte em negrito
+    color: '#e74c3c', // Cor do texto vermelha
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  italicText: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    fontStyle: 'italic', // Estilo da fonte em itálico
+    color: '#3498db', // Cor do texto azul
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  lightText: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    fontWeight: '300', // Peso da fonte leve (300)
+    color: '#2ecc71', // Cor do texto verde
+  },
+});
+```
+
+#### Exemplo 2 - Alinhamentos e Decorações:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.leftAlign}>Texto alinhado à esquerda</Text>
+      <Text style={styles.centerAlign}>Texto centralizado</Text>
+      <Text style={styles.rightAlign}>Texto alinhado à direita</Text>
+      <Text style={styles.justifyAlign}>
+        Este é um texto justificado que se estende por várias linhas para demonstrar o alinhamento justify.
+      </Text>
+      <Text style={styles.underlineText}>Texto sublinhado</Text>
+      <Text style={styles.strikeThrough}>Texto riscado</Text>
+      <Text style={styles.upperCase}>texto em maiúsculas</Text>
+      <Text style={styles.capitalize}>texto capitalizado</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#fff', // Cor de fundo branca
+  },
+  leftAlign: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    textAlign: 'left', // Alinhamento do texto à esquerda
+    marginBottom: 15, // Margem inferior de 15px
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza muito claro
+    padding: 10, // Espaçamento interno de 10px
+  },
+  centerAlign: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    textAlign: 'center', // Alinhamento do texto centralizado
+    marginBottom: 15, // Margem inferior de 15px
+    backgroundColor: '#d5dbdb', // Cor de fundo cinza claro
+    padding: 10, // Espaçamento interno de 10px
+  },
+  rightAlign: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    textAlign: 'right', // Alinhamento do texto à direita
+    marginBottom: 15, // Margem inferior de 15px
+    backgroundColor: '#bdc3c7', // Cor de fundo cinza
+    padding: 10, // Espaçamento interno de 10px
+  },
+  justifyAlign: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    textAlign: 'justify', // Alinhamento do texto justificado (alinhado em ambos os lados)
+    marginBottom: 15, // Margem inferior de 15px
+    backgroundColor: '#a6acaf', // Cor de fundo cinza escuro
+    padding: 10, // Espaçamento interno de 10px
+    lineHeight: 24, // Altura da linha de 24px
+  },
+  underlineText: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    textDecorationLine: 'underline', // Decoração de texto sublinhado
+    color: '#3498db', // Cor do texto azul
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  strikeThrough: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    textDecorationLine: 'line-through', // Decoração de texto riscado (tachado)
+    color: '#e74c3c', // Cor do texto vermelha
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  upperCase: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    textTransform: 'uppercase', // Transformação do texto em maiúsculas
+    color: '#2ecc71', // Cor do texto verde
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  capitalize: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    textTransform: 'capitalize', // Transformação do texto capitalizando primeira letra
+    color: '#f39c12', // Cor do texto laranja
+  },
+});
+```
+
+#### Exemplo 3 - Espaçamento e Altura de Linha:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.normalSpacing}>
+        Texto com espaçamento normal entre as letras e altura de linha padrão.
+      </Text>
+      
+      <Text style={styles.wideSpacing}>
+        Texto com espaçamento amplo entre as letras.
+      </Text>
+      
+      <Text style={styles.tightSpacing}>
+        Texto com espaçamento apertado entre as letras.
+      </Text>
+      
+      <Text style={styles.highLineHeight}>
+        Este texto tem uma altura de linha maior,
+        criando mais espaço entre as linhas,
+        o que melhora a legibilidade.
+      </Text>
+      
+      <Text style={styles.lowLineHeight}>
+        Este texto tem altura de linha menor,
+        deixando as linhas mais próximas,
+        criando um texto mais compacto.
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#fff', // Cor de fundo branca
+  },
+  normalSpacing: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    marginBottom: 20, // Margem inferior de 20px
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza muito claro
+    padding: 15, // Espaçamento interno de 15px
+  },
+  wideSpacing: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    letterSpacing: 3, // Espaçamento entre letras de 3px (amplo)
+    marginBottom: 20, // Margem inferior de 20px
+    backgroundColor: '#d5dbdb', // Cor de fundo cinza claro
+    padding: 15, // Espaçamento interno de 15px
+  },
+  tightSpacing: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    letterSpacing: -1, // Espaçamento entre letras de -1px (apertado)
+    marginBottom: 20, // Margem inferior de 20px
+    backgroundColor: '#bdc3c7', // Cor de fundo cinza
+    padding: 15, // Espaçamento interno de 15px
+  },
+  highLineHeight: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    lineHeight: 30, // Altura da linha de 30px (espaçamento alto entre linhas)
+    marginBottom: 20, // Margem inferior de 20px
+    backgroundColor: '#a6acaf', // Cor de fundo cinza escuro
+    padding: 15, // Espaçamento interno de 15px
+  },
+  lowLineHeight: {
+    fontSize: 16, // Tamanho da fonte normal (16px)
+    lineHeight: 18, // Altura da linha de 18px (espaçamento baixo entre linhas)
+    backgroundColor: '#95a5a6', // Cor de fundo cinza muito escuro
+    padding: 15, // Espaçamento interno de 15px
+  },
+});
+```
+
+---
+
+## 🌙 6. Sombra
+
+### 🎯 **Para que serve:**
+Adiciona efeitos de sombra aos elementos para criar profundidade e hierarquia visual.
+
+### 🔧 **Propriedades principais:**
+
+#### iOS (Shadow):
+- `shadowColor` - Cor da sombra
+- `shadowOffset` - Deslocamento da sombra {width: x, height: y}
+- `shadowOpacity` - Opacidade da sombra (0-1)
+- `shadowRadius` - Raio de desfoque da sombra
+
+#### Android:
+- `elevation` - Elevação do elemento (cria sombra automática)
+
+### 💡 **Exemplos práticos:**
+
+#### Exemplo 1 - Sombras iOS e Android:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet, Platform } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.lightShadow}>
+        <Text style={styles.text}>Sombra Leve</Text>
+      </View>
+      
+      <View style={styles.mediumShadow}>
+        <Text style={styles.text}>Sombra Média</Text>
+      </View>
+      
+      <View style={styles.strongShadow}>
+        <Text style={styles.text}>Sombra Forte</Text>
+      </View>
+      
+      <View style={styles.coloredShadow}>
+        <Text style={styles.text}>Sombra Colorida</Text>
+      </View>
+      
+      <View style={styles.offsetShadow}>
+        <Text style={styles.text}>Sombra Deslocada</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#ecf0f1', // Cor de fundo cinza claro
+    justifyContent: 'space-around', // Distribui elementos com espaço igual ao redor
+  },
+  lightShadow: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 20, // Espaçamento interno de 20px
+    borderRadius: 10, // Cantos arredondados de 10px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000', // Cor da sombra preta (iOS)
+        shadowOffset: { width: 0, height: 2 }, // Deslocamento da sombra (iOS)
+        shadowOpacity: 0.1, // Opacidade da sombra 10% (iOS)
+        shadowRadius: 3, // Raio de desfoque da sombra (iOS)
+      },
+      android: {
+        elevation: 3, // Elevação da sombra (Android)
+      },
+    }),
+  },
+  mediumShadow: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 20, // Espaçamento interno de 20px
+    borderRadius: 10, // Cantos arredondados de 10px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000', // Cor da sombra preta (iOS)
+        shadowOffset: { width: 0, height: 4 }, // Deslocamento da sombra (iOS)
+        shadowOpacity: 0.2, // Opacidade da sombra 20% (iOS)
+        shadowRadius: 6, // Raio de desfoque da sombra (iOS)
+      },
+      android: {
+        elevation: 6, // Elevação da sombra (Android)
+      },
+    }),
+  },
+  strongShadow: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 20, // Espaçamento interno de 20px
+    borderRadius: 10, // Cantos arredondados de 10px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000', // Cor da sombra preta (iOS)
+        shadowOffset: { width: 0, height: 8 }, // Deslocamento da sombra (iOS)
+        shadowOpacity: 0.3, // Opacidade da sombra 30% (iOS)
+        shadowRadius: 12, // Raio de desfoque da sombra (iOS)
+      },
+      android: {
+        elevation: 12, // Elevação da sombra (Android)
+      },
+    }),
+  },
+  coloredShadow: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 20, // Espaçamento interno de 20px
+    borderRadius: 10, // Cantos arredondados de 10px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    ...Platform.select({
+      ios: {
+        shadowColor: '#3498db', // Cor da sombra azul (iOS)
+        shadowOffset: { width: 0, height: 4 }, // Deslocamento da sombra (iOS)
+        shadowOpacity: 0.4, // Opacidade da sombra 40% (iOS)
+        shadowRadius: 8, // Raio de desfoque da sombra (iOS)
+      },
+      android: {
+        elevation: 8, // Elevação da sombra (Android)
+      },
+    }),
+  },
+  offsetShadow: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 20, // Espaçamento interno de 20px
+    borderRadius: 10, // Cantos arredondados de 10px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    ...Platform.select({
+      ios: {
+        shadowColor: '#e74c3c', // Cor da sombra vermelha (iOS)
+        shadowOffset: { width: 5, height: 5 }, // Deslocamento da sombra para direita e baixo (iOS)
+        shadowOpacity: 0.3, // Opacidade da sombra 30% (iOS)
+        shadowRadius: 6, // Raio de desfoque da sombra (iOS)
+      },
+      android: {
+        elevation: 6, // Elevação da sombra (Android)
+      },
+    }),
+  },
+  text: {
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+  },
+});
+```
+
+#### Exemplo 2 - Cartões com Sombras:
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet, Platform } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.card1}>
+        <Text style={styles.cardTitle}>Card Básico</Text>
+        <Text style={styles.cardDescription}>
+          Este é um card com sombra básica para demonstrar profundidade.
+        </Text>
+      </View>
+      
+      <View style={styles.card2}>
+        <Text style={styles.cardTitle}>Card Elevado</Text>
+        <Text style={styles.cardDescription}>
+          Este card tem mais elevação, criando uma sombra mais pronunciada.
+        </Text>
+      </View>
+      
+      <View style={styles.card3}>
+        <Text style={styles.cardTitle}>Card Flutuante</Text>
+        <Text style={styles.cardDescription}>
+          Este card parece flutuar sobre a superfície com uma sombra suave.
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Ocupa toda a tela
+    padding: 20, // Espaçamento interno de 20px
+    backgroundColor: '#f8f9fa', // Cor de fundo cinza muito claro
+  },
+  card1: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 20, // Espaçamento interno de 20px
+    borderRadius: 12, // Cantos arredondados de 12px
+    marginBottom: 20, // Margem inferior de 20px
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000', // Cor da sombra preta (iOS)
+        shadowOffset: { width: 0, height: 2 }, // Deslocamento da sombra (iOS)
+        shadowOpacity: 0.1, // Opacidade da sombra 10% (iOS)
+        shadowRadius: 4, // Raio de desfoque da sombra (iOS)
+      },
+      android: {
+        elevation: 4, // Elevação da sombra (Android)
+      },
+    }),
+  },
+  card2: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 20, // Espaçamento interno de 20px
+    borderRadius: 12, // Cantos arredondados de 12px
+    marginBottom: 20, // Margem inferior de 20px
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000', // Cor da sombra preta (iOS)
+        shadowOffset: { width: 0, height: 6 }, // Deslocamento da sombra maior (iOS)
+        shadowOpacity: 0.15, // Opacidade da sombra 15% (iOS)
+        shadowRadius: 8, // Raio de desfoque da sombra maior (iOS)
+      },
+      android: {
+        elevation: 8, // Elevação da sombra maior (Android)
+      },
+    }),
+  },
+  card3: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    padding: 20, // Espaçamento interno de 20px
+    borderRadius: 12, // Cantos arredondados de 12px
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000', // Cor da sombra preta (iOS)
+        shadowOffset: { width: 0, height: 10 }, // Deslocamento da sombra grande (iOS)
+        shadowOpacity: 0.2, // Opacidade da sombra 20% (iOS)
+        shadowRadius: 15, // Raio de desfoque da sombra grande (iOS)
+      },
+      android: {
+        elevation: 15, // Elevação da sombra grande (Android)
+      },
+    }),
+  },
+  cardTitle: {
+    fontSize: 18, // Tamanho da fonte do título
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  cardDescription: {
+    fontSize: 14, // Tamanho da fonte da descrição
+    color: '#7f8c8d', // Cor do texto cinza claro
+    lineHeight: 20, // Altura da linha de 20px
+  },
+});
+```
+
+---
+
+## 🏷️ 7. Exemplo Completo: App com Múltiplos Estilos
+
+### 💡 **Exemplo prático combinando todas as categorias:**
+
+```jsx
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, Platform } from 'react-native';
+
+export default function App() {
+  return (
+    <ScrollView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>StyleSheet Demo</Text>
+        <Text style={styles.headerSubtitle}>Exemplos de Estilização</Text>
+      </View>
+      
+      {/* Cards Section */}
+      <View style={styles.cardsContainer}>
+        <View style={styles.card}>
+          <View style={styles.cardHeader}>
+            <Text style={styles.cardTitle}>Layout Flexbox</Text>
+          </View>
+          <View style={styles.cardContent}>
+            <View style={styles.flexRow}>
+              <View style={styles.flexItem1}>
+                <Text style={styles.itemText}>1</Text>
+              </View>
+              <View style={styles.flexItem2}>
+                <Text style={styles.itemText}>2</Text>
+              </View>
+              <View style={styles.flexItem3}>
+                <Text style={styles.itemText}>3</Text>
+              </View>
+            </View>
+          </View>
+        </View>
+        
+        <View style={styles.card}>
+          <View style={styles.cardHeader}>
+            <Text style={styles.cardTitle}>Tipografia</Text>
+          </View>
+          <View style={styles.cardContent}>
+            <Text style={styles.textLarge}>Texto Grande</Text>
+            <Text style={styles.textMedium}>Texto Médio</Text>
+            <Text style={styles.textSmall}>Texto Pequeno</Text>
+            <Text style={styles.textStyled}>Texto Estilizado</Text>
+          </View>
+        </View>
+        
+        <View style={styles.card}>
+          <View style={styles.cardHeader}>
+            <Text style={styles.cardTitle}>Bordas e Cores</Text>
+          </View>
+          <View style={styles.cardContent}>
+            <View style={styles.colorBoxesRow}>
+              <View style={styles.colorBox1}></View>
+              <View style={styles.colorBox2}></View>
+              <View style={styles.colorBox3}></View>
+              <View style={styles.colorBox4}></View>
+            </View>
+          </View>
+        </View>
+      </View>
+      
+      {/* Footer */}
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>React Native StyleSheet</Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  // Container principal
+  container: {
+    flex: 1, // Ocupa toda a tela
+    backgroundColor: '#f8f9fa', // Cor de fundo cinza muito claro
+  },
+  
+  // Header
+  header: {
+    backgroundColor: '#3498db', // Cor de fundo azul
+    paddingVertical: 40, // Espaçamento interno vertical de 40px
+    paddingHorizontal: 20, // Espaçamento interno horizontal de 20px
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000', // Cor da sombra preta (iOS)
+        shadowOffset: { width: 0, height: 2 }, // Deslocamento da sombra (iOS)
+        shadowOpacity: 0.1, // Opacidade da sombra 10% (iOS)
+        shadowRadius: 4, // Raio de desfoque da sombra (iOS)
+      },
+      android: {
+        elevation: 4, // Elevação da sombra (Android)
+      },
+    }),
+  },
+  headerTitle: {
+    fontSize: 28, // Tamanho da fonte grande
+    fontWeight: 'bold', // Texto em negrito
+    color: '#fff', // Cor do texto branca
+    marginBottom: 5, // Margem inferior de 5px
+  },
+  headerSubtitle: {
+    fontSize: 16, // Tamanho da fonte normal
+    color: '#ecf0f1', // Cor do texto cinza muito claro
+    fontStyle: 'italic', // Estilo da fonte em itálico
+  },
+  
+  // Cards Container
+  cardsContainer: {
+    padding: 20, // Espaçamento interno de 20px
+  },
+  
+  // Card
+  card: {
+    backgroundColor: '#fff', // Cor de fundo branca
+    borderRadius: 12, // Cantos arredondados de 12px
+    marginBottom: 20, // Margem inferior de 20px
+    overflow: 'hidden', // Esconde conteúdo que sai dos limites
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000', // Cor da sombra preta (iOS)
+        shadowOffset: { width: 0, height: 4 }, // Deslocamento da sombra (iOS)
+        shadowOpacity: 0.1, // Opacidade da sombra 10% (iOS)
+        shadowRadius: 6, // Raio de desfoque da sombra (iOS)
+      },
+      android: {
+        elevation: 6, // Elevação da sombra (Android)
+      },
+    }),
+  },
+  cardHeader: {
+    backgroundColor: '#34495e', // Cor de fundo cinza escuro
+    paddingVertical: 15, // Espaçamento interno vertical de 15px
+    paddingHorizontal: 20, // Espaçamento interno horizontal de 20px
+  },
+  cardTitle: {
+    fontSize: 18, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+    color: '#fff', // Cor do texto branca
+  },
+  cardContent: {
+    padding: 20, // Espaçamento interno de 20px
+  },
+  
+  // Flexbox Examples
+  flexRow: {
+    flexDirection: 'row', // Organiza filhos em linha horizontal
+    height: 80, // Altura fixa de 80px
+  },
+  flexItem1: {
+    flex: 1, // Ocupa 1 parte do espaço
+    backgroundColor: '#e74c3c', // Cor de fundo vermelha
+    marginRight: 10, // Margem direita de 10px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    borderRadius: 8, // Cantos arredondados de 8px
+  },
+  flexItem2: {
+    flex: 2, // Ocupa 2 partes do espaço (dobro do item1 e item3)
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+    marginRight: 10, // Margem direita de 10px
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    borderRadius: 8, // Cantos arredondados de 8px
+  },
+  flexItem3: {
+    flex: 1, // Ocupa 1 parte do espaço
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+    justifyContent: 'center', // Centraliza conteúdo verticalmente
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    borderRadius: 8, // Cantos arredondados de 8px
+  },
+  itemText: {
+    color: '#fff', // Cor do texto branca
+    fontSize: 18, // Tamanho da fonte
+    fontWeight: 'bold', // Texto em negrito
+  },
+  
+  // Typography Examples
+  textLarge: {
+    fontSize: 24, // Tamanho da fonte grande
+    fontWeight: 'bold', // Texto em negrito
+    color: '#2c3e50', // Cor do texto cinza escuro
+    marginBottom: 10, // Margem inferior de 10px
+  },
+  textMedium: {
+    fontSize: 18, // Tamanho da fonte médio
+    fontWeight: '600', // Peso da fonte semi-negrito
+    color: '#34495e', // Cor do texto cinza
+    marginBottom: 8, // Margem inferior de 8px
+  },
+  textSmall: {
+    fontSize: 14, // Tamanho da fonte pequeno
+    color: '#7f8c8d', // Cor do texto cinza claro
+    marginBottom: 8, // Margem inferior de 8px
+  },
+  textStyled: {
+    fontSize: 16, // Tamanho da fonte normal
+    fontStyle: 'italic', // Estilo da fonte em itálico
+    textDecorationLine: 'underline', // Decoração de texto sublinhado
+    color: '#9b59b6', // Cor do texto roxa
+    letterSpacing: 1, // Espaçamento entre letras de 1px
+  },
+  
+  // Color Boxes
+  colorBoxesRow: {
+    flexDirection: 'row', // Organiza filhos em linha horizontal
+    justifyContent: 'space-between', // Distribui espaço igualmente entre elementos
+  },
+  colorBox1: {
+    width: 60, // Largura fixa de 60px
+    height: 60, // Altura fixa de 60px
+    backgroundColor: '#3498db', // Cor de fundo azul
+    borderRadius: 30, // Raio de 30px (metade da largura = círculo)
+    borderWidth: 3, // Espessura da borda de 3px
+    borderColor: '#2980b9', // Cor da borda azul escuro
+  },
+  colorBox2: {
+    width: 60, // Largura fixa de 60px
+    height: 60, // Altura fixa de 60px
+    backgroundColor: '#2ecc71', // Cor de fundo verde
+    borderTopLeftRadius: 15, // Raio do canto superior esquerdo
+    borderBottomRightRadius: 15, // Raio do canto inferior direito
+    borderWidth: 2, // Espessura da borda de 2px
+    borderColor: '#27ae60', // Cor da borda verde escuro
+  },
+  colorBox3: {
+    width: 60, // Largura fixa de 60px
+    height: 60, // Altura fixa de 60px
+    backgroundColor: '#e74c3c', // Cor de fundo vermelha
+    borderRadius: 8, // Cantos arredondados de 8px
+    borderWidth: 4, // Espessura da borda de 4px
+    borderColor: '#c0392b', // Cor da borda vermelha escura
+    borderStyle: 'dashed', // Estilo da borda tracejada
+  },
+  colorBox4: {
+    width: 60, // Largura fixa de 60px
+    height: 60, // Altura fixa de 60px
+    backgroundColor: '#f39c12', // Cor de fundo laranja
+    borderTopLeftRadius: 30, // Raio do canto superior esquerdo
+    borderTopRightRadius: 8, // Raio do canto superior direito
+    borderBottomLeftRadius: 8, // Raio do canto inferior esquerdo
+    borderBottomRightRadius: 30, // Raio do canto inferior direito
+    borderWidth: 2, // Espessura da borda de 2px
+    borderColor: '#d35400', // Cor da borda laranja escura
+  },
+  
+  // Footer
+  footer: {
+    backgroundColor: '#2c3e50', // Cor de fundo cinza muito escuro
+    paddingVertical: 20, // Espaçamento interno vertical de 20px
+    alignItems: 'center', // Centraliza conteúdo horizontalmente
+    marginTop: 20, // Margem superior de 20px
+  },
+  footerText: {
+    color: '#ecf0f1', // Cor do texto cinza muito claro
+    fontSize: 16, // Tamanho da fonte
+    fontWeight: '300', // Peso da fonte leve
+  },
+});
+```
+
+---
+
+## 📚 Resumo e Dicas
+
+### ✅ **Boas práticas:**
+
+1. **Use StyleSheet.create()** - Otimiza performance e valida estilos
+2. **Organize por categoria** - Agrupe estilos similares
+3. **Nomeação clara** - Use nomes descritivos para os estilos
+4. **Flexbox first** - Use Flexbox como layout principal
+5. **Platform.select()** - Para estilos específicos de plataforma
+6. **Reutilização** - Extraia estilos comuns para constantes
+
+### 🎯 **Lembre-se:**
+
+- **camelCase**: propriedades em JavaScript (marginTop, não margin-top)
+- **Números**: valores numéricos sem unidades (fontSize: 16, não "16px")
+- **Strings**: para cores, enums e valores específicos
+- **Flexbox**: comportamento padrão diferente do CSS web
+- **Sombras**: diferentes implementações para iOS e Android
+
+---
+
+*Última atualização: Agosto 2025*
